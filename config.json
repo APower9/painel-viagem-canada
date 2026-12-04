@@ -9,6 +9,15 @@
   },
   "destination": "YVR",
   "destination_name": "Vancouver",
+  "alt_destinations": [
+    "SEA",
+    "BLI"
+  ],
+  "airport_names": {
+    "YVR": "Vancouver",
+    "SEA": "Seattle",
+    "BLI": "Bellingham"
+  },
   "departure_from": "2026-12-18",
   "departure_to": "2026-12-25",
   "return_from": "2027-01-01",
@@ -19,5 +28,23 @@
   "notify_when_empty": false,
   "history_max_points": 1000,
   "queries_per_run": 4,
-  "coverage_window_hours": 12
+  "coverage_window_hours": 12,
+  "search_one_ways": true,
+  "empty_notifications": 2,
+  "explore": {
+    "departure": "2026-12-19",
+    "return": "2027-01-02",
+    "hubs": [
+      "MAD",
+      "BCN",
+      "LHR,LGW",
+      "CDG",
+      "AMS",
+      "FRA",
+      "MUC",
+      "ZRH",
+      "DUB",
+      "KEF"
+    ]
+  }
 }

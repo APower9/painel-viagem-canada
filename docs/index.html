@@ -71,6 +71,7 @@
   td { padding: 9px 8px; border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; }
   td.price { font-weight: 650; }
   .tbl-wrap { overflow-x: auto; }
+  .tag { display: inline-block; font-size: 11px; color: var(--ink-2); border: 1px solid var(--ring); border-radius: 999px; padding: 0 7px; margin-left: 4px; white-space: nowrap; }
   a { color: var(--s1); }
   .notice { background: var(--surface); border: 1px solid var(--ring); border-left: 4px solid var(--s2); border-radius: 8px; padding: 10px 14px; margin-top: 16px; font-size: 14px; }
   .empty-state { color: var(--ink-2); padding: 20px 0; }
@@ -111,12 +112,12 @@
       <label class="chk"><input type="checkbox" id="onlyDeals" checked> Só até o limite</label>
     </div>
     <div class="tbl-wrap"><table>
-      <thead><tr><th>Preço</th><th>Origem</th><th>Ida</th><th>Volta</th><th>Escalas (ida)</th><th>Cia.</th><th>Verificado</th><th></th></tr></thead>
+      <thead><tr><th>Preço</th><th>Rota</th><th>Ida</th><th>Volta</th><th>Escalas</th><th>Cia.</th><th>Verificado</th><th></th></tr></thead>
       <tbody id="tbody"></tbody>
     </table></div>
   </section>
 
-  <footer>Preços do Google Flights (via SerpApi). A cada hora um rodízio verifica algumas combinações de datas; cada voo mostra quando foi verificado. Confirme sempre no site antes de comprar.</footer>
+  <footer>Preços do Google Flights (via SerpApi), por pessoa. Inclui ida e volta, duas passagens só de ida combinadas e chegadas por Seattle/Bellingham. A cada hora um rodízio atualiza algumas buscas; cada voo mostra quando foi verificado. Confirme sempre no site antes de comprar.</footer>
 </main>
 <div class="tip" id="tip"></div>
 
@@ -129,9 +130,19 @@ const wd = (iso) => WEEK[new Date(iso.slice(0, 10) + "T12:00:00").getDay()];
 const stops = (n) => n == null ? "?" : n === 0 ? "direto" : `${n} escala${n > 1 ? "s" : ""}`;
 const ago = (iso) => { if (!iso) return "—"; const h = (Date.now() - new Date(iso)) / 36e5;
   return h < 1 ? "há menos de 1h" : h < 48 ? `há ${Math.round(h)}h` : `há ${Math.round(h / 24)} dias`; };
+const AP = { YVR: "Vancouver", SEA: "Seattle", BLI: "Bellingham", OPO: "Porto", LIS: "Lisboa" };
+function route(f) {
+  const ap = (c) => esc(AP[c] || c);
+  let s = f.kind === "2x_ida"
+    ? `${ap(f.origin)} → ${ap(f.destination_airport)} · volta ${ap(f.return_from)} → ${ap(f.return_to)} <span class="tag">2 bilhetes só de ida</span>`
+    : `${ap(f.origin)} → ${ap(f.destination_airport)}`;
+  if (f.alt_airport) s += ` <span class="tag" title="Somar transporte terrestre até Vancouver">📍 aeroporto alternativo</span>`;
+  if (f.via_usa) s += ` <span class="tag" title="Escala ou chegada nos EUA: precisa ESTA ou visto">🇺🇸 EUA</span>`;
+  return s;
+}
 function comboStatus(d, r) {
   const combos = state.data.combos || {}, origins = state.origin === "ALL" ? state.data.config.origins : [state.origin];
-  const times = origins.map((o) => combos[`${o}|${d}|${r}`]?.checked_at).filter(Boolean).sort();
+  const times = [combos[`RT|${d}|${r}`]?.checked_at].filter(Boolean);
   return { checked: times[times.length - 1] || null };
 }
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -168,7 +179,7 @@ function renderTiles() {
     ...cfg.origins.map((o) => ({ label: `Melhor saindo de ${cfg.origin_names[o] || o}`, value: eur(d.best_by_origin[o]),
       cls: d.best_by_origin[o] != null && d.best_by_origin[o] <= lim ? "good" : "", sub: o })),
     { label: "Última busca", value: new Date(d.checked_at).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }),
-      sub: new Date(d.checked_at).toLocaleDateString("pt-BR") + (d.coverage ? ` · ${d.coverage.checked}/${d.coverage.total} combinações verificadas em ${d.coverage.window_hours}h` : "") },
+      sub: new Date(d.checked_at).toLocaleDateString("pt-BR") + (d.coverage ? ` · ${d.coverage.checked}/${d.coverage.total} buscas atualizadas em ${d.coverage.window_hours}h` : "") },
   ];
   $("tiles").innerHTML = tiles.map((t) => `<div class="card tile"><div class="label">${t.label}</div>
     <div class="value ${t.cls}">${t.cls === "good" ? "✓ " : ""}${t.value}</div><div class="sub">${t.sub}</div></div>`).join("");
@@ -207,10 +218,10 @@ function renderHeat() {
     for (const d of deps) {
       const f = best[d + "|" + r];
       if (!f) { html += `<div class="cell empty" data-k="${d}|${r}">${comboStatus(d, r).checked ? "sem voos" : "aguardando"}</div>`; continue; }
-      if (f.price > lim) { html += `<div class="cell over" data-k="${d}|${r}">${eur(f.price)}<small>${f.origin}</small></div>`; continue; }
+      if (f.price > lim) { html += `<div class="cell over" data-k="${d}|${r}">${eur(f.price)}<small>${f.origin}${f.kind === "2x_ida" ? " · 2×ida" : ""}</small></div>`; continue; }
       let { bg, ink } = shade(f.price);
       if (dark) ink = ["--seq-0", "--seq-1", "--seq-2"].some((s) => bg.includes(s)) ? "#ffffff" : "#0b0b0b";
-      html += `<div class="cell" data-k="${d}|${r}" style="background:${bg};color:${ink}">✓ ${eur(f.price)}<small>${f.origin}</small></div>`;
+      html += `<div class="cell" data-k="${d}|${r}" style="background:${bg};color:${ink}">✓ ${eur(f.price)}<small>${f.origin}${f.kind === "2x_ida" ? " · 2×ida" : ""}</small></div>`;
     }
   }
   g.innerHTML = html;
@@ -220,9 +231,9 @@ function renderHeat() {
       const [dd, rr] = c.dataset.k.split("|"), st = comboStatus(dd, rr);
       if (!f) return showTip(st.checked ? `Nenhum voo encontrado nessa combinação.<br>Verificado ${ago(st.checked)}.`
         : `Ainda não verificada; o rodízio chega nela nas próximas horas.`, e.clientX, e.clientY);
-      showTip(`<b>${eur(f.price)}</b> · ${cfg.origin_names[f.origin] || f.origin} → ${cfg.destination_name}<br>
+      showTip(`<b>${eur(f.price)}</b> por pessoa<br>
         Ida ${fmtDay(f.departure_at)} (${wd(f.departure_at)}) · Volta ${fmtDay(f.return_at)} (${wd(f.return_at)})<br>
-        ${esc(f.airline)} · ida com ${stops(f.transfers)}<br>Verificado ${ago(f.checked_at)}`, e.clientX, e.clientY);
+        ${route(f)}<br>${esc(f.airline)}<br>Verificado ${ago(f.checked_at)}`, e.clientX, e.clientY);
     };
     c.onmouseleave = hideTip;
   });
@@ -298,13 +309,13 @@ function renderTable() {
   $("tblSub").textContent = `${rows.length} voo(s)${only ? ` até ${eur(lim)}` : ""} · ordenados pelo preço`;
   $("tbody").innerHTML = rows.length ? rows.map((f) => `<tr>
     <td class="price ${f.price <= lim ? "good" : ""}">${f.price <= lim ? "✓ " : ""}${eur(f.price)}</td>
-    <td>${esc(cfg.origin_names[f.origin] || f.origin)} (${esc(f.origin_airport)})</td>
+    <td>${route(f)}</td>
     <td>${wd(f.departure_at)} ${fmtDay(f.departure_at)}</td>
     <td>${wd(f.return_at)} ${fmtDay(f.return_at)}</td>
-    <td>${stops(f.transfers)}</td>
+    <td>${stops(f.transfers)}${f.return_transfers != null ? " / " + stops(f.return_transfers) : ""}</td>
     <td>${esc(f.airline)}</td>
     <td>${ago(f.checked_at)}</td>
-    <td><a href="${esc(f.link)}" target="_blank" rel="noopener">ver ↗</a></td></tr>`).join("")
+    <td><a href="${esc(f.link)}" target="_blank" rel="noopener">${f.link_back ? "ida" : "ver"} ↗</a>${f.link_back ? ` <a href="${esc(f.link_back)}" target="_blank" rel="noopener">volta ↗</a>` : ""}</td></tr>`).join("")
     : `<tr><td colspan="8" class="empty-state">Nenhum voo ${only ? `até ${eur(lim)} ` : ""}nesta busca.</td></tr>`;
 }
 

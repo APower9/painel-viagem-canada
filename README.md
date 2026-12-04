@@ -10,11 +10,21 @@ Os voos dentro do limite são enviados de hora em hora ao grupo do Telegram **Vi
 
 Painel: https://apower9.github.io/painel-viagem-canada/
 
-## Como a busca funciona (rodízio)
+## Como a busca funciona
 
-São 48 combinações (2 origens × 8 datas de ida × 3 datas de volta), e cada uma é uma consulta paga na SerpApi. Para não estourar a cota, cada execução de hora em hora consulta só **4 combinações**, sempre as que estão há mais tempo sem verificação. Todas são revisadas a cada ~12 horas. A mensagem de cada hora traz os melhores preços conhecidos, e o painel mostra quando cada voo foi verificado.
+Três estratégias, todas em rodízio (as buscas verificadas há mais tempo vão primeiro):
 
-Consumo: 4 consultas/hora × 24 h ≈ **96 por dia**, cerca de 2.000 até 25/12, quando as buscas param sozinhas. Combinações com data de ida já passada saem do rodízio.
+1. **Ida e volta** (24 buscas: 8 datas de ida × 3 de volta). Porto e Lisboa entram na mesma consulta.
+2. **Duas passagens só de ida** (8 buscas de ida + 3 de volta). A ida mais barata de cada dia é combinada com a volta mais barata de cada dia; muitas vezes sai mais barato que o ida e volta.
+3. **Aeroportos alternativos**: além de Vancouver (YVR), busca Seattle (SEA, ~3h de ônibus/trem) e Bellingham (BLI, ~1h). Essas opções aparecem marcadas com 📍, e é preciso somar o transporte terrestre.
+
+Opções com escala ou chegada nos EUA aparecem com 🇺🇸: exigem ESTA ou visto americano.
+
+São 35 buscas no rodízio e cada execução faz 4, então tudo é atualizado a cada ~9 horas. Consumo: ≈ **96 buscas por dia**, cerca de 2.000 até 25/12, quando as buscas param sozinhas.
+
+**Exploração de hubs**: em *Actions → Monitor de voos → Run workflow*, marque **explorar** para comparar ida e volta a partir de Madri, Barcelona, Londres, Paris, Amsterdã, Frankfurt, Munique, Zurique, Dublin e Reykjavik numa data representativa (~11 buscas, não envia Telegram).
+
+**Mensagens**: o Telegram recebe o informativo quando há opção até o limite. As primeiras execuções (`empty_notifications` no config) mandam as mais baratas mesmo acima do limite.
 
 ## Configuração
 
