@@ -1,6 +1,12 @@
 {
-  "origins": ["OPO", "LIS"],
-  "origin_names": { "OPO": "Porto", "LIS": "Lisboa" },
+  "origins": [
+    "OPO",
+    "LIS"
+  ],
+  "origin_names": {
+    "OPO": "Porto",
+    "LIS": "Lisboa"
+  },
   "destination": "YVR",
   "destination_name": "Vancouver",
   "departure_from": "2026-12-18",
@@ -11,5 +17,7 @@
   "currency": "eur",
   "max_flights_in_message": 10,
   "notify_when_empty": false,
-  "history_max_points": 1000
+  "history_max_points": 1000,
+  "queries_per_run": 4,
+  "coverage_window_hours": 12
 }

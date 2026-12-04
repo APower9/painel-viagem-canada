@@ -1,19 +1,22 @@
-"""Monitor de voos OPO/LIS -> YVR.
+"""Monitor de voos OPO/LIS -> YVR (Google Flights via SerpApi).
 
-Consulta a API Travelpayouts (Aviasales Data API), guarda os resultados em
-docs/data/ para o painel e envia um informativo ao Telegram com os voos de ida
-e volta abaixo do limite de preco.
+A cada execucao consulta algumas combinacoes (origem, data de ida, data de
+volta) em rodizio: as que estao ha mais tempo sem verificacao vao primeiro.
+Os resultados de todas as combinacoes ficam em docs/data/combos.json; o painel
+le docs/data/latest.json e docs/data/history.json. Envia ao Telegram os voos
+de ida e volta ate o limite de preco.
 
 Variaveis de ambiente:
-  TRAVELPAYOUTS_TOKEN  token da API Travelpayouts (obrigatorio, exceto com --mock)
+  SERPAPI_KEY          chave da SerpApi (obrigatoria, exceto com --mock)
   TELEGRAM_BOT_TOKEN   token do bot do Telegram (opcional; sem ele nao envia)
   TELEGRAM_CHAT_ID     id do grupo "Viagem Canada" (opcional; sem ele nao envia)
   PAINEL_URL           endereco publico do painel, incluido na mensagem (opcional)
 
 Uso:
-  python scripts/monitor.py            # busca real
-  python scripts/monitor.py --mock     # dados de exemplo, para testar o painel
-  python scripts/monitor.py --no-send  # busca sem enviar ao Telegram
+  python scripts/monitor.py              # busca real
+  python scripts/monitor.py --mock       # dados de exemplo, para testar o painel
+  python scripts/monitor.py --no-send    # busca sem enviar ao Telegram
+  python scripts/monitor.py --queries 2  # quantas combinacoes consultar nesta execucao
 """
 
 from __future__ import annotations
@@ -37,9 +40,9 @@ CONFIG_PATH = ROOT / "config.json"
 DATA_DIR = ROOT / "docs" / "data"
 LATEST_PATH = DATA_DIR / "latest.json"
 HISTORY_PATH = DATA_DIR / "history.json"
+COMBOS_PATH = DATA_DIR / "combos.json"
 
-API_URL = "https://api.travelpayouts.com/aviasales/v3/prices_for_dates"
-AVIASALES = "https://www.aviasales.com"
+SERPAPI_URL = "https://serpapi.com/search.json"
 try:
     LISBON_TZ = ZoneInfo("Europe/Lisbon")
 except Exception:  # Windows sem o pacote tzdata; Lisboa em dezembro = UTC+0
@@ -69,168 +72,136 @@ def date_range(start: str, end: str) -> list[str]:
     return out
 
 
-def http_get_json(url: str, headers: dict | None = None, retries: int = 3):
-    req = urllib.request.Request(url, headers={"Accept": "application/json", **(headers or {})})
+def http_get_json(url: str, retries: int = 3):
+    req = urllib.request.Request(url, headers={"Accept": "application/json"})
     for attempt in range(retries):
         try:
-            with urllib.request.urlopen(req, timeout=30) as resp:
+            with urllib.request.urlopen(req, timeout=90) as resp:
                 return json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
+            body = e.read().decode("utf-8", "replace")
+            try:  # a SerpApi devolve {"error": "..."} com codigo 4xx
+                return json.loads(body)
+            except json.JSONDecodeError:
+                pass
             if e.code in (429, 500, 502, 503, 504) and attempt < retries - 1:
-                time.sleep(2 * (attempt + 1))
+                time.sleep(3 * (attempt + 1))
                 continue
-            body = e.read().decode("utf-8", "replace")[:300]
-            raise RuntimeError(f"HTTP {e.code} em {url.split('?')[0]}: {body}") from e
+            raise RuntimeError(f"HTTP {e.code}: {body[:200]}") from e
         except urllib.error.URLError:
             if attempt < retries - 1:
-                time.sleep(2 * (attempt + 1))
+                time.sleep(3 * (attempt + 1))
                 continue
             raise
 
 
-# ---------------------------------------------------------------- busca
-
-def diagnose(cfg: dict, token: str) -> None:
-    """Testa variacoes da consulta e mostra so contagens e amostras (sem tokens)."""
-    dep_m, ret_m = cfg["departure_from"][:7], cfg["return_from"][:7]
-    base = {"destination": cfg["destination"], "currency": cfg["currency"], "limit": 1000,
-            "sorting": "price", "unique": "false", "direct": "false"}
-    for origin in cfg["origins"]:
-        variants = {
-            "v3 ida+volta (atual)": {"departure_at": dep_m, "return_at": ret_m, "one_way": "false"},
-            "v3 ida+volta market=pt": {"departure_at": dep_m, "return_at": ret_m, "one_way": "false", "market": "pt"},
-            "v3 so mes de ida": {"departure_at": dep_m, "one_way": "false"},
-            "v3 so mes de ida market=pt": {"departure_at": dep_m, "one_way": "false", "market": "pt"},
-            "v3 so ida (one_way)": {"departure_at": dep_m, "one_way": "true"},
-            "v3 sem datas market=pt": {"one_way": "false", "market": "pt"},
-        }
-        for name, extra in variants.items():
-            url = f"{API_URL}?{urllib.parse.urlencode({'origin': origin, **base, **extra})}"
-            try:
-                p = http_get_json(url, headers={"X-Access-Token": token})
-                data = p.get("data") or []
-                sample = ", ".join(f"{(d.get('departure_at') or '')[:10]}>{(d.get('return_at') or '-')[:10]} "
-                                   f"€{d.get('price')}" for d in data[:3])
-                print(f"{origin} | {name}: {len(data)} resultados | success={p.get('success')} | {sample}")
-            except Exception as e:
-                print(f"{origin} | {name}: ERRO {e}")
-            time.sleep(0.3)
-        url = ("https://api.travelpayouts.com/v2/prices/latest?" + urllib.parse.urlencode({
-            "origin": origin, "destination": cfg["destination"], "currency": cfg["currency"],
-            "period_type": "year", "one_way": "false", "limit": 1000, "show_to_affiliates": "true"}))
-        try:
-            p = http_get_json(url, headers={"X-Access-Token": token})
-            data = p.get("data") or []
-            sample = ", ".join(f"{d.get('depart_date')}>{d.get('return_date')} €{d.get('value')}" for d in data[:3])
-            print(f"{origin} | v2 latest (ano todo): {len(data)} resultados | {sample}")
-        except Exception as e:
-            print(f"{origin} | v2 latest: ERRO {e}")
-
-
-def fetch_prices(token: str, origin: str, destination: str, departure_at: str,
-                 return_at: str, currency: str) -> list[dict]:
-    params = {
-        "origin": origin,
-        "destination": destination,
-        "departure_at": departure_at,
-        "return_at": return_at,
-        "one_way": "false",
-        "direct": "false",
-        "unique": "false",
-        "sorting": "price",
-        "currency": currency,
-        "limit": 1000,
-        "page": 1,
-    }
-    url = f"{API_URL}?{urllib.parse.urlencode(params)}"
-    payload = http_get_json(url, headers={"X-Access-Token": token})
-    if not payload.get("success", True):
-        raise RuntimeError(f"API recusou a busca: {payload.get('error') or payload}")
-    return payload.get("data") or []
-
-
-def normalize(raw: dict, cfg: dict) -> dict | None:
-    dep = (raw.get("departure_at") or "")[:10]
-    ret = (raw.get("return_at") or "")[:10]
-    if not dep or not ret:
-        return None
-    if not (cfg["departure_from"] <= dep <= cfg["departure_to"]):
-        return None
-    if not (cfg["return_from"] <= ret <= cfg["return_to"]):
-        return None
-    link = raw.get("link") or ""
-    return {
-        "origin": raw.get("origin") or raw.get("origin_airport"),
-        "origin_airport": raw.get("origin_airport") or raw.get("origin"),
-        "destination_airport": raw.get("destination_airport") or raw.get("destination"),
-        "price": float(raw.get("price")),
-        "airline": raw.get("airline") or "",
-        "flight_number": str(raw.get("flight_number") or ""),
-        "departure_at": raw.get("departure_at"),
-        "return_at": raw.get("return_at"),
-        "departure_date": dep,
-        "return_date": ret,
-        "transfers": raw.get("transfers"),
-        "return_transfers": raw.get("return_transfers"),
-        "duration_to": raw.get("duration_to"),
-        "duration_back": raw.get("duration_back"),
-        "link": (AVIASALES + link) if link.startswith("/") else link,
-    }
+def combo_key(origin: str, dep: str, ret: str) -> str:
+    return f"{origin}|{dep}|{ret}"
 
 
 def flight_key(f: dict) -> str:
-    return "|".join(str(f.get(k)) for k in
-                    ("origin", "departure_at", "return_at", "airline", "flight_number"))
+    return "|".join(str(f.get(k)) for k in ("origin", "departure_at", "return_date", "airline", "flight_number"))
 
 
-def search_all(cfg: dict, token: str) -> tuple[list[dict], list[str]]:
-    """Busca por mes (consulta larga) e por combinacao de datas (consulta fina)."""
-    deps = date_range(cfg["departure_from"], cfg["departure_to"])
-    rets = date_range(cfg["return_from"], cfg["return_to"])
-    queries = []
-    for origin in cfg["origins"]:
-        queries.append((origin, cfg["departure_from"][:7], cfg["return_from"][:7]))
-        queries += [(origin, d, r) for d in deps for r in rets]
+# ---------------------------------------------------------------- busca
 
-    found: dict[str, dict] = {}
-    errors: list[str] = []
-    for origin, dep, ret in queries:
-        try:
-            for raw in fetch_prices(token, origin, cfg["destination"], dep, ret, cfg["currency"]):
-                f = normalize(raw, cfg)
-                if not f:
-                    continue
-                k = flight_key(f)
-                if k not in found or f["price"] < found[k]["price"]:
-                    found[k] = f
-        except Exception as e:  # uma consulta falhar nao derruba as outras
-            errors.append(f"{origin} {dep}/{ret}: {e}")
-        time.sleep(0.25)
-    return sorted(found.values(), key=lambda f: f["price"]), errors
+def all_combos(cfg: dict, today: str) -> list[tuple[str, str, str]]:
+    return [(o, d, r)
+            for o in cfg["origins"]
+            for d in date_range(cfg["departure_from"], cfg["departure_to"]) if d >= today
+            for r in date_range(cfg["return_from"], cfg["return_to"])]
 
 
-def mock_flights(cfg: dict) -> list[dict]:
-    rnd = random.Random(datetime.now(timezone.utc).strftime("%Y%m%d%H"))
-    airlines = ["TP", "LH", "KL", "AF", "AC", "BA", "UA"]
+def pick_combos(combos: list, stored: dict, n: int) -> list:
+    """Rodizio: primeiro as nunca verificadas, depois as verificadas ha mais tempo."""
+    return sorted(combos, key=lambda c: stored.get(combo_key(*c), {}).get("checked_at", ""))[:n]
+
+
+def parse_google_flight(item: dict, origin: str, dep: str, ret: str, link: str, checked_at: str) -> dict | None:
+    legs = item.get("flights") or []
+    if not legs or item.get("price") is None:
+        return None
+    first, last = legs[0], legs[-1]
+    airlines = []
+    for leg in legs:
+        if leg.get("airline") and leg["airline"] not in airlines:
+            airlines.append(leg["airline"])
+    dep_time = (first.get("departure_airport") or {}).get("time") or dep
+    return {
+        "origin": origin,
+        "origin_airport": (first.get("departure_airport") or {}).get("id") or origin,
+        "destination_airport": (last.get("arrival_airport") or {}).get("id") or "",
+        "price": float(item["price"]),
+        "airline": " + ".join(airlines),
+        "flight_number": " / ".join(l.get("flight_number", "") for l in legs),
+        "departure_at": dep_time.replace(" ", "T"),
+        "arrival_at": ((last.get("arrival_airport") or {}).get("time") or "").replace(" ", "T"),
+        "return_at": ret,
+        "departure_date": dep,
+        "return_date": ret,
+        "transfers": len(legs) - 1,
+        "return_transfers": None,  # detalhes da volta exigem uma segunda consulta paga
+        "duration_to": item.get("total_duration"),
+        "layovers": [l.get("id") or l.get("name") for l in item.get("layovers") or []],
+        "link": link,
+        "checked_at": checked_at,
+    }
+
+
+def fetch_combo(cfg: dict, key: str, origin: str, dep: str, ret: str, checked_at: str) -> dict:
+    params = {
+        "engine": "google_flights",
+        "departure_id": origin,
+        "arrival_id": cfg["destination"],
+        "outbound_date": dep,
+        "return_date": ret,
+        "type": 1,            # ida e volta
+        "adults": 1,          # preco por pessoa
+        "travel_class": 1,    # economica
+        "currency": cfg["currency"].upper(),
+        "hl": "pt",
+        "gl": "pt",
+        "api_key": key,
+    }
+    payload = http_get_json(f"{SERPAPI_URL}?{urllib.parse.urlencode(params)}")
+    err = payload.get("error")
+    if err and "hasn't returned any results" not in err:
+        raise RuntimeError(err)
+    link = (payload.get("search_metadata") or {}).get("google_flights_url") or "https://www.google.com/travel/flights"
     flights = []
-    for origin in cfg["origins"]:
-        for dep in date_range(cfg["departure_from"], cfg["departure_to"]):
-            for ret in date_range(cfg["return_from"], cfg["return_to"]):
-                for _ in range(rnd.randint(0, 3)):
-                    al = rnd.choice(airlines)
-                    flights.append({
-                        "origin": origin, "origin_airport": origin,
-                        "destination_airport": cfg["destination"],
-                        "price": float(rnd.randint(560, 1250)),
-                        "airline": al, "flight_number": str(rnd.randint(100, 999)),
-                        "departure_at": f"{dep}T{rnd.randint(6, 22):02d}:{rnd.choice(['00', '30'])}:00+00:00",
-                        "return_at": f"{ret}T{rnd.randint(6, 22):02d}:{rnd.choice(['00', '30'])}:00-08:00",
-                        "departure_date": dep, "return_date": ret,
-                        "transfers": rnd.choice([1, 1, 2]), "return_transfers": rnd.choice([1, 2]),
-                        "duration_to": rnd.randint(780, 1500), "duration_back": rnd.randint(720, 1400),
-                        "link": AVIASALES,
-                    })
-    return sorted(flights, key=lambda f: f["price"])
+    for item in (payload.get("best_flights") or []) + (payload.get("other_flights") or []):
+        f = parse_google_flight(item, origin, dep, ret, link, checked_at)
+        if f:
+            flights.append(f)
+    insights = payload.get("price_insights") or {}
+    return {
+        "checked_at": checked_at,
+        "lowest": min((f["price"] for f in flights), default=None),
+        "price_level": insights.get("price_level"),
+        "typical_range": insights.get("typical_price_range"),
+        "link": link,
+        "flights": sorted(flights, key=lambda f: f["price"])[:15],
+    }
+
+
+def mock_combo(cfg: dict, origin: str, dep: str, ret: str, checked_at: str) -> dict:
+    rnd = random.Random(f"{origin}{dep}{ret}{checked_at[:13]}")
+    airlines = ["TAP Air Portugal + Air Canada", "Lufthansa", "KLM", "Air France", "British Airways", "United"]
+    flights = []
+    for _ in range(rnd.randint(0, 4)):
+        stops = rnd.choice([1, 1, 2])
+        flights.append({
+            "origin": origin, "origin_airport": origin, "destination_airport": cfg["destination"],
+            "price": float(rnd.randint(780, 1500)), "airline": rnd.choice(airlines),
+            "flight_number": f"XX {rnd.randint(100, 999)}",
+            "departure_at": f"{dep}T{rnd.randint(6, 22):02d}:{rnd.choice(['00', '30'])}",
+            "arrival_at": "", "return_at": ret, "departure_date": dep, "return_date": ret,
+            "transfers": stops, "return_transfers": None, "duration_to": rnd.randint(780, 1500),
+            "layovers": [], "link": "https://www.google.com/travel/flights", "checked_at": checked_at,
+        })
+    flights.sort(key=lambda f: f["price"])
+    return {"checked_at": checked_at, "lowest": flights[0]["price"] if flights else None,
+            "price_level": None, "typical_range": None, "link": "", "flights": flights}
 
 
 # ---------------------------------------------------------------- telegram
@@ -240,19 +211,17 @@ def fmt_date(iso: str) -> str:
 
 
 def fmt_stops(n) -> str:
-    if n is None:
-        return "?"
     return "direto" if n == 0 else f"{n} escala" + ("s" if n > 1 else "")
 
 
 def build_message(cfg: dict, deals: list[dict], new_keys: set[str], prev_best: float | None,
-                  checked_at: datetime) -> str:
+                  checked_at: datetime, coverage: tuple[int, int]) -> str:
     names = cfg["origin_names"]
     limit = cfg["max_price_eur"]
     when = checked_at.astimezone(LISBON_TZ).strftime("%d/%m %H:%M")
     lines = [f"✈️ <b>Viagem Canadá</b> · {when} (Lisboa)"]
     if not deals:
-        lines.append(f"Nenhum voo ida e volta abaixo de €{limit} nesta hora.")
+        lines.append(f"Nenhum voo ida e volta até €{limit} entre as combinações já verificadas.")
     else:
         best = deals[0]["price"]
         lines.append(f"<b>{len(deals)}</b> voo(s) ida e volta até <b>€{limit}</b> por pessoa. "
@@ -266,17 +235,20 @@ def build_message(cfg: dict, deals: list[dict], new_keys: set[str], prev_best: f
             link = html.escape(f["link"], quote=True)
             lines.append(
                 f"{tag}<b>€{f['price']:.0f}</b> · {orig} → {cfg['destination_name']}\n"
-                f"   Ida {fmt_date(f['departure_at'])} ({fmt_stops(f['transfers'])}) · "
-                f"Volta {fmt_date(f['return_at'])} ({fmt_stops(f['return_transfers'])}) · "
-                f"{html.escape(f['airline'])} · <a href=\"{link}\">ver</a>"
+                f"   Ida {fmt_date(f['departure_date'])} ({fmt_stops(f['transfers'])}) · "
+                f"Volta {fmt_date(f['return_date'])} · {html.escape(f['airline'])} · "
+                f"<a href=\"{link}\">ver</a>"
             )
         extra = len(deals) - cfg["max_flights_in_message"]
         if extra > 0:
             lines.append(f"…e mais {extra} no painel.")
+    done, total = coverage
+    lines += ["", f"🔎 {done} de {total} combinações de datas verificadas nas últimas "
+                  f"{cfg['coverage_window_hours']}h"]
     painel = os.environ.get("PAINEL_URL")
     if painel:
-        lines += ["", f"📊 <a href=\"{html.escape(painel, quote=True)}\">Abrir painel</a>"]
-    lines.append("<i>Preços em cache da Aviasales; confirme no site antes de comprar.</i>")
+        lines.append(f"📊 <a href=\"{html.escape(painel, quote=True)}\">Abrir painel</a>")
+    lines.append("<i>Preços do Google Flights; confirme no site antes de comprar.</i>")
     return "\n".join(lines)
 
 
@@ -307,35 +279,51 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--mock", action="store_true", help="usa dados de exemplo")
     ap.add_argument("--no-send", action="store_true", help="não envia ao Telegram")
-    ap.add_argument("--diagnose", action="store_true", help="testa variações da consulta e sai")
+    ap.add_argument("--queries", type=int, help="combinações a consultar nesta execução")
     args = ap.parse_args()
 
     cfg = load_json(CONFIG_PATH, None)
-    if args.diagnose:
-        diagnose(cfg, os.environ["TRAVELPAYOUTS_TOKEN"])
-        return 0
     now = datetime.now(timezone.utc)
+    now_iso = now.isoformat(timespec="seconds")
+    today = now.astimezone(LISBON_TZ).date().isoformat()
 
-    if now.astimezone(LISBON_TZ).date().isoformat() > cfg["departure_to"]:
+    if today > cfg["departure_to"]:
         print("Janela de partida já passou; nada a buscar.")
         return 0
 
-    if args.mock:
-        flights, errors = mock_flights(cfg), []
-    else:
-        token = os.environ.get("TRAVELPAYOUTS_TOKEN")
-        if not token:
-            print("Falta TRAVELPAYOUTS_TOKEN.", file=sys.stderr)
-            return 1
-        flights, errors = search_all(cfg, token)
-        total = len(cfg["origins"]) * (1 + len(date_range(cfg["departure_from"], cfg["departure_to"]))
-                                       * len(date_range(cfg["return_from"], cfg["return_to"])))
-        if errors and len(errors) == total:
-            print("Todas as consultas falharam:\n" + "\n".join(errors[:5]), file=sys.stderr)
-            return 1
+    key = os.environ.get("SERPAPI_KEY")
+    if not args.mock and not key:
+        print("::warning::Falta o secret SERPAPI_KEY; nenhuma busca feita.")
+        return 0
 
+    combos = all_combos(cfg, today)
+    valid = {combo_key(*c) for c in combos}
+    stored = {k: v for k, v in load_json(COMBOS_PATH, {}).items() if k in valid}
+
+    n = args.queries or cfg["queries_per_run"]
+    errors = []
+    for origin, dep, ret in pick_combos(combos, stored, n):
+        k = combo_key(origin, dep, ret)
+        try:
+            result = (mock_combo(cfg, origin, dep, ret, now_iso) if args.mock
+                      else fetch_combo(cfg, key, origin, dep, ret, now_iso))
+            stored[k] = result
+            print(f"  {k}: {len(result['flights'])} voos, menor €{result['lowest']}")
+        except Exception as e:  # uma consulta falhar nao derruba as outras
+            errors.append(f"{k}: {e}")
+            print(f"  erro {k}: {e}")
+    if errors and len(errors) == n:
+        save_json(COMBOS_PATH, stored)
+        print("Todas as consultas desta execução falharam.", file=sys.stderr)
+        return 1
+    save_json(COMBOS_PATH, stored)
+
+    flights = sorted((f for c in stored.values() for f in c["flights"]), key=lambda f: f["price"])
     limit = cfg["max_price_eur"]
     deals = [f for f in flights if f["price"] <= limit]
+
+    window = (now - timedelta(hours=cfg["coverage_window_hours"])).isoformat(timespec="seconds")
+    coverage = (sum(1 for c in stored.values() if c["checked_at"] >= window), len(combos))
 
     previous = load_json(LATEST_PATH, {})
     prev_keys = {flight_key(f) for f in previous.get("flights", []) if f["price"] <= limit}
@@ -348,29 +336,34 @@ def main() -> int:
         best_by_origin[o] = min(prices) if prices else None
 
     latest = {
-        "checked_at": now.isoformat(timespec="seconds"),
+        "checked_at": now_iso,
+        "source": "Google Flights (SerpApi)",
         "mock": args.mock,
         "config": cfg,
         "best_price": flights[0]["price"] if flights else None,
         "best_by_origin": best_by_origin,
         "deal_count": len(deals),
         "flight_count": len(flights),
+        "coverage": {"checked": coverage[0], "total": coverage[1], "ever": len(stored),
+                     "window_hours": cfg["coverage_window_hours"]},
+        "combos": {k: {"checked_at": v["checked_at"], "lowest": v["lowest"],
+                       "price_level": v.get("price_level")} for k, v in stored.items()},
         "errors": errors[:20],
-        "flights": flights[:300],
+        "flights": flights[:400],
     }
     save_json(LATEST_PATH, latest)
 
     history = load_json(HISTORY_PATH, [])
-    history.append({"t": latest["checked_at"], "best": best_by_origin, "deals": len(deals)})
+    if previous.get("source") != latest["source"]:
+        history = []  # dados da fonte antiga não são comparáveis
+    history.append({"t": now_iso, "best": best_by_origin, "deals": len(deals)})
     save_json(HISTORY_PATH, history[-cfg["history_max_points"]:])
 
-    print(f"{len(flights)} voos na janela; {len(deals)} até €{limit}; "
-          f"mais barato: {latest['best_price']}. Erros: {len(errors)}")
-    for e in errors[:5]:
-        print("  erro:", e)
+    print(f"{len(flights)} voos conhecidos; {len(deals)} até €{limit}; mais barato: {latest['best_price']}. "
+          f"Cobertura {coverage[0]}/{coverage[1]}. Erros: {len(errors)}")
 
     if not args.no_send and (deals or cfg.get("notify_when_empty")):
-        send_telegram(build_message(cfg, deals, new_keys, prev_best, now))
+        send_telegram(build_message(cfg, deals, new_keys, prev_best, now, coverage))
     return 0
 
 

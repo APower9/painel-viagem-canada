@@ -111,12 +111,12 @@
       <label class="chk"><input type="checkbox" id="onlyDeals" checked> Só até o limite</label>
     </div>
     <div class="tbl-wrap"><table>
-      <thead><tr><th>Preço</th><th>Origem</th><th>Ida</th><th>Volta</th><th>Escalas</th><th>Cia.</th><th></th></tr></thead>
+      <thead><tr><th>Preço</th><th>Origem</th><th>Ida</th><th>Volta</th><th>Escalas (ida)</th><th>Cia.</th><th>Verificado</th><th></th></tr></thead>
       <tbody id="tbody"></tbody>
     </table></div>
   </section>
 
-  <footer>Preços em cache da Aviasales (Travelpayouts), atualizados de hora em hora. Confirme sempre no site antes de comprar.</footer>
+  <footer>Preços do Google Flights (via SerpApi). A cada hora um rodízio verifica algumas combinações de datas; cada voo mostra quando foi verificado. Confirme sempre no site antes de comprar.</footer>
 </main>
 <div class="tip" id="tip"></div>
 
@@ -126,7 +126,14 @@ const eur = (v) => v == null ? "—" : "€" + Math.round(v).toLocaleString("pt-
 const fmtDay = (iso) => { const [y, m, d] = iso.slice(0, 10).split("-"); return `${d}/${m}`; };
 const WEEK = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
 const wd = (iso) => WEEK[new Date(iso.slice(0, 10) + "T12:00:00").getDay()];
-const stops = (n) => n == null ? "?" : n === 0 ? "direto" : `${n}`;
+const stops = (n) => n == null ? "?" : n === 0 ? "direto" : `${n} escala${n > 1 ? "s" : ""}`;
+const ago = (iso) => { if (!iso) return "—"; const h = (Date.now() - new Date(iso)) / 36e5;
+  return h < 1 ? "há menos de 1h" : h < 48 ? `há ${Math.round(h)}h` : `há ${Math.round(h / 24)} dias`; };
+function comboStatus(d, r) {
+  const combos = state.data.combos || {}, origins = state.origin === "ALL" ? state.data.config.origins : [state.origin];
+  const times = origins.map((o) => combos[`${o}|${d}|${r}`]?.checked_at).filter(Boolean).sort();
+  return { checked: times[times.length - 1] || null };
+}
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 const state = { origin: "ALL", data: null, history: [] };
@@ -161,7 +168,7 @@ function renderTiles() {
     ...cfg.origins.map((o) => ({ label: `Melhor saindo de ${cfg.origin_names[o] || o}`, value: eur(d.best_by_origin[o]),
       cls: d.best_by_origin[o] != null && d.best_by_origin[o] <= lim ? "good" : "", sub: o })),
     { label: "Última busca", value: new Date(d.checked_at).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }),
-      sub: new Date(d.checked_at).toLocaleDateString("pt-BR") + " · horário deste aparelho" },
+      sub: new Date(d.checked_at).toLocaleDateString("pt-BR") + (d.coverage ? ` · ${d.coverage.checked}/${d.coverage.total} combinações verificadas em ${d.coverage.window_hours}h` : "") },
   ];
   $("tiles").innerHTML = tiles.map((t) => `<div class="card tile"><div class="label">${t.label}</div>
     <div class="value ${t.cls}">${t.cls === "good" ? "✓ " : ""}${t.value}</div><div class="sub">${t.sub}</div></div>`).join("");
@@ -199,7 +206,7 @@ function renderHeat() {
     html += `<div class="h rh">${wd(r)} <b>${fmtDay(r)}</b></div>`;
     for (const d of deps) {
       const f = best[d + "|" + r];
-      if (!f) { html += `<div class="cell empty" data-k="">sem preço</div>`; continue; }
+      if (!f) { html += `<div class="cell empty" data-k="${d}|${r}">${comboStatus(d, r).checked ? "sem voos" : "aguardando"}</div>`; continue; }
       if (f.price > lim) { html += `<div class="cell over" data-k="${d}|${r}">${eur(f.price)}<small>${f.origin}</small></div>`; continue; }
       let { bg, ink } = shade(f.price);
       if (dark) ink = ["--seq-0", "--seq-1", "--seq-2"].some((s) => bg.includes(s)) ? "#ffffff" : "#0b0b0b";
@@ -210,15 +217,17 @@ function renderHeat() {
   g.querySelectorAll(".cell").forEach((c) => {
     c.onmousemove = (e) => {
       const f = best[c.dataset.k];
-      if (!f) return showTip(`Nenhum preço em cache para essa combinação.`, e.clientX, e.clientY);
+      const [dd, rr] = c.dataset.k.split("|"), st = comboStatus(dd, rr);
+      if (!f) return showTip(st.checked ? `Nenhum voo encontrado nessa combinação.<br>Verificado ${ago(st.checked)}.`
+        : `Ainda não verificada; o rodízio chega nela nas próximas horas.`, e.clientX, e.clientY);
       showTip(`<b>${eur(f.price)}</b> · ${cfg.origin_names[f.origin] || f.origin} → ${cfg.destination_name}<br>
         Ida ${fmtDay(f.departure_at)} (${wd(f.departure_at)}) · Volta ${fmtDay(f.return_at)} (${wd(f.return_at)})<br>
-        ${esc(f.airline)} · escalas ${stops(f.transfers)} / ${stops(f.return_transfers)}`, e.clientX, e.clientY);
+        ${esc(f.airline)} · ida com ${stops(f.transfers)}<br>Verificado ${ago(f.checked_at)}`, e.clientX, e.clientY);
     };
     c.onmouseleave = hideTip;
   });
   $("heatLegend").innerHTML = `<span>Até ${eur(lim)}: mais barato<span class="ramp">${seq.map((s) => `<i style="background:var(${s})"></i>`).join("")}</span>mais caro</span>
-    <span><span class="sw" style="background:var(--muted-cell);border:1px solid var(--ring)"></span>Acima do limite / sem preço</span>
+    <span><span class="sw" style="background:var(--muted-cell);border:1px solid var(--ring)"></span>Acima do limite, sem voos ou aguardando verificação</span>
     <span>A sigla em cada célula é o aeroporto de saída</span>`;
 }
 
@@ -292,10 +301,11 @@ function renderTable() {
     <td>${esc(cfg.origin_names[f.origin] || f.origin)} (${esc(f.origin_airport)})</td>
     <td>${wd(f.departure_at)} ${fmtDay(f.departure_at)}</td>
     <td>${wd(f.return_at)} ${fmtDay(f.return_at)}</td>
-    <td>${stops(f.transfers)} / ${stops(f.return_transfers)}</td>
+    <td>${stops(f.transfers)}</td>
     <td>${esc(f.airline)}</td>
+    <td>${ago(f.checked_at)}</td>
     <td><a href="${esc(f.link)}" target="_blank" rel="noopener">ver ↗</a></td></tr>`).join("")
-    : `<tr><td colspan="7" class="empty-state">Nenhum voo ${only ? `até ${eur(lim)} ` : ""}nesta busca.</td></tr>`;
+    : `<tr><td colspan="8" class="empty-state">Nenhum voo ${only ? `até ${eur(lim)} ` : ""}nesta busca.</td></tr>`;
 }
 
 function renderAll() { renderSeg(); renderHeat(); renderChart(); renderTable(); }
