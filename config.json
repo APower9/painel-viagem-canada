@@ -1,0 +1,15 @@
+{
+  "origins": ["OPO", "LIS"],
+  "origin_names": { "OPO": "Porto", "LIS": "Lisboa" },
+  "destination": "YVR",
+  "destination_name": "Vancouver",
+  "departure_from": "2026-12-18",
+  "departure_to": "2026-12-25",
+  "return_from": "2027-01-01",
+  "return_to": "2027-01-03",
+  "max_price_eur": 700,
+  "currency": "eur",
+  "max_flights_in_message": 10,
+  "notify_when_empty": false,
+  "history_max_points": 1000
+}

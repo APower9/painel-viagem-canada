@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viagem Canadá · Painel de voos</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f9f9f9; --surface: #ffffff;
+    --ink: #191919; --ink-2: #666666;
+    --grid: #e7e7e7; --axis: #c2c2c2; --ring: rgba(11,11,11,0.10);
+    --s1: #257de0; --s2: #f47230;
+    --good: #0aac23; --good-text: #006c10; --muted-cell: #efefef;
+    --seq-0: #cce3fd; --seq-1: #84b9f3; --seq-2: #338ced; --seq-3: #1b64be; --seq-4: #0e3d7e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --page: #0b0b0b; --surface: #191919;
+      --ink: #efefef; --ink-2: #9c9c9c;
+      --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10);
+      --s1: #338ced; --s2: #e76624;
+      --good: #0aac23; --good-text: #53c556; --muted-cell: #2a2a2a;
+      --seq-0: #0e3d7e; --seq-1: #1757ac; --seq-2: #2370cd; --seq-3: #519ced; --seq-4: #9dc8f7;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink);
+         font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1120px; margin: 0 auto; padding: 28px 20px 60px; }
+  header h1 { font-size: 26px; margin: 0 0 4px; }
+  header p { margin: 0; color: var(--ink-2); }
+  .row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .card { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 18px 20px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 22px 0; }
+  .tile .label { color: var(--ink-2); font-size: 13px; }
+  .tile .value { font-size: 32px; font-weight: 650; margin-top: 2px; }
+  .tile .sub { color: var(--ink-2); font-size: 13px; }
+  .good { color: var(--good-text); }
+  section { margin-top: 18px; }
+  h2 { font-size: 17px; margin: 0 0 2px; }
+  .sub2 { color: var(--ink-2); font-size: 13px; margin: 0 0 14px; }
+  .filters { margin: 18px 0 0; }
+  .seg { display: inline-flex; border: 1px solid var(--ring); border-radius: 8px; overflow: hidden; background: var(--surface); }
+  .seg button { border: 0; background: none; color: var(--ink); padding: 7px 14px; font: inherit; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); font-weight: 600; }
+  label.chk { display: inline-flex; gap: 6px; align-items: center; color: var(--ink-2); cursor: pointer; }
+  /* heatmap */
+  .heat { display: grid; gap: 2px; overflow-x: auto; }
+  .heat .h { color: var(--ink-2); font-size: 12px; text-align: center; padding: 4px 2px; font-variant-numeric: tabular-nums; }
+  .heat .rh { text-align: right; padding-right: 8px; align-self: center; }
+  .cell { border-radius: 4px; min-height: 52px; display: flex; flex-direction: column; align-items: center;
+          justify-content: center; font-variant-numeric: tabular-nums; font-weight: 600; cursor: default; position: relative; }
+  .cell small { font-weight: 400; font-size: 11px; opacity: .85; }
+  .cell.empty { background: var(--muted-cell); color: var(--ink-2); font-weight: 400; }
+  .cell.over { background: var(--muted-cell); color: var(--ink); }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; color: var(--ink-2); font-size: 13px; margin-top: 12px; align-items: center; }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; }
+  .ramp { display: inline-flex; gap: 2px; margin: 0 6px; vertical-align: -1px; }
+  .ramp i { width: 18px; height: 12px; border-radius: 2px; display: inline-block; }
+  /* chart */
+  #chart { width: 100%; height: 280px; display: block; }
+  #chart text { fill: var(--ink-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .tip { position: fixed; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--ring);
+         border-radius: 8px; padding: 8px 10px; font-size: 13px; box-shadow: 0 4px 16px rgba(0,0,0,.15); display: none; z-index: 10; }
+  .tip b { font-variant-numeric: tabular-nums; }
+  /* table */
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; color: var(--ink-2); font-weight: 500; font-size: 13px; padding: 8px; border-bottom: 1px solid var(--axis); }
+  td { padding: 9px 8px; border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; }
+  td.price { font-weight: 650; }
+  .tbl-wrap { overflow-x: auto; }
+  a { color: var(--s1); }
+  .notice { background: var(--surface); border: 1px solid var(--ring); border-left: 4px solid var(--s2); border-radius: 8px; padding: 10px 14px; margin-top: 16px; font-size: 14px; }
+  .empty-state { color: var(--ink-2); padding: 20px 0; }
+  footer { color: var(--ink-2); font-size: 12px; margin-top: 30px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>✈️ Viagem Canadá</h1>
+    <p id="subtitle">Porto / Lisboa → Vancouver · ida e volta por pessoa</p>
+  </header>
+  <div id="notice"></div>
+
+  <div class="tiles" id="tiles"></div>
+
+  <div class="row filters">
+    <div class="seg" role="group" aria-label="Origem" id="originSeg"></div>
+  </div>
+
+  <section class="card">
+    <h2>Menor preço por combinação de datas</h2>
+    <p class="sub2">Colunas: data de ida · Linhas: data de volta · Passe o mouse para detalhes</p>
+    <div class="heat" id="heat"></div>
+    <div class="legend" id="heatLegend"></div>
+  </section>
+
+  <section class="card">
+    <h2>Evolução do menor preço</h2>
+    <p class="sub2">Menor preço encontrado a cada busca, por origem · linha tracejada = limite</p>
+    <svg id="chart" role="img" aria-label="Evolução do menor preço por origem"></svg>
+    <div class="legend" id="chartLegend"></div>
+  </section>
+
+  <section class="card">
+    <div class="row" style="justify-content: space-between">
+      <div><h2>Voos encontrados</h2><p class="sub2" id="tblSub"></p></div>
+      <label class="chk"><input type="checkbox" id="onlyDeals" checked> Só até o limite</label>
+    </div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Preço</th><th>Origem</th><th>Ida</th><th>Volta</th><th>Escalas</th><th>Cia.</th><th></th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table></div>
+  </section>
+
+  <footer>Preços em cache da Aviasales (Travelpayouts), atualizados de hora em hora. Confirme sempre no site antes de comprar.</footer>
+</main>
+<div class="tip" id="tip"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const eur = (v) => v == null ? "—" : "€" + Math.round(v).toLocaleString("pt-BR");
+const fmtDay = (iso) => { const [y, m, d] = iso.slice(0, 10).split("-"); return `${d}/${m}`; };
+const WEEK = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+const wd = (iso) => WEEK[new Date(iso.slice(0, 10) + "T12:00:00").getDay()];
+const stops = (n) => n == null ? "?" : n === 0 ? "direto" : `${n}`;
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+const state = { origin: "ALL", data: null, history: [] };
+const tip = $("tip");
+function showTip(html, x, y) {
+  tip.innerHTML = html; tip.style.display = "block";
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.min(x + 14, innerWidth - w - 8) + "px";
+  tip.style.top = (y + h + 20 > innerHeight ? y - h - 10 : y + 14) + "px";
+}
+const hideTip = () => tip.style.display = "none";
+
+function dates(a, b) {
+  const out = []; let d = new Date(a + "T12:00:00"); const e = new Date(b + "T12:00:00");
+  while (d <= e) { out.push(d.toISOString().slice(0, 10)); d.setDate(d.getDate() + 1); }
+  return out;
+}
+
+function filtered() {
+  const f = state.data.flights;
+  return state.origin === "ALL" ? f : f.filter((x) => x.origin === state.origin);
+}
+
+function renderTiles() {
+  const d = state.data, cfg = d.config, lim = cfg.max_price_eur;
+  const best = d.flights[0];
+  const when = new Date(d.checked_at).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
+  const tiles = [
+    { label: "Menor preço agora", value: eur(d.best_price), cls: d.best_price != null && d.best_price <= lim ? "good" : "",
+      sub: best ? `${cfg.origin_names[best.origin] || best.origin} · ${fmtDay(best.departure_at)} → ${fmtDay(best.return_at)}` : "sem dados" },
+    { label: `Voos até ${eur(lim)}`, value: d.deal_count, cls: d.deal_count ? "good" : "", sub: `de ${d.flight_count} na janela de datas` },
+    ...cfg.origins.map((o) => ({ label: `Melhor saindo de ${cfg.origin_names[o] || o}`, value: eur(d.best_by_origin[o]),
+      cls: d.best_by_origin[o] != null && d.best_by_origin[o] <= lim ? "good" : "", sub: o })),
+    { label: "Última busca", value: new Date(d.checked_at).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }),
+      sub: new Date(d.checked_at).toLocaleDateString("pt-BR") + " · horário deste aparelho" },
+  ];
+  $("tiles").innerHTML = tiles.map((t) => `<div class="card tile"><div class="label">${t.label}</div>
+    <div class="value ${t.cls}">${t.cls === "good" ? "✓ " : ""}${t.value}</div><div class="sub">${t.sub}</div></div>`).join("");
+  $("subtitle").textContent = `${cfg.origins.map((o) => cfg.origin_names[o] || o).join(" / ")} → ${cfg.destination_name} · ida ${fmtDay(cfg.departure_from)}–${fmtDay(cfg.departure_to)} · volta ${fmtDay(cfg.return_from)}–${fmtDay(cfg.return_to)}/${cfg.return_to.slice(2,4)} · limite ${eur(lim)} ida e volta por pessoa`;
+}
+
+function renderSeg() {
+  const cfg = state.data.config;
+  const opts = [["ALL", "Todas as origens"], ...cfg.origins.map((o) => [o, `${cfg.origin_names[o] || o} (${o})`])];
+  $("originSeg").innerHTML = opts.map(([k, l]) => `<button data-k="${k}" aria-pressed="${state.origin === k}">${l}</button>`).join("");
+  $("originSeg").querySelectorAll("button").forEach((b) => b.onclick = () => { state.origin = b.dataset.k; renderAll(); });
+}
+
+function renderHeat() {
+  const cfg = state.data.config, lim = cfg.max_price_eur;
+  const deps = dates(cfg.departure_from, cfg.departure_to), rets = dates(cfg.return_from, cfg.return_to);
+  const best = {};
+  for (const f of filtered()) {
+    const k = f.departure_date + "|" + f.return_date;
+    if (!best[k] || f.price < best[k].price) best[k] = f;
+  }
+  const deals = Object.values(best).filter((f) => f.price <= lim).map((f) => f.price);
+  const lo = Math.min(...deals), hi = Math.max(...deals);
+  const seq = ["--seq-4", "--seq-3", "--seq-2", "--seq-1", "--seq-0"]; // escuro = mais barato
+  const shade = (p) => {
+    const t = hi === lo ? 0 : (p - lo) / (hi - lo);
+    const i = Math.min(4, Math.floor(t * 5));
+    return { bg: `var(${seq[i]})`, ink: i <= 2 ? "#ffffff" : "#0b0b0b" };
+  };
+  const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+  const g = $("heat");
+  g.style.gridTemplateColumns = `64px repeat(${deps.length}, minmax(72px, 1fr))`;
+  let html = `<div></div>` + deps.map((d) => `<div class="h">${wd(d)}<br><b>${fmtDay(d)}</b></div>`).join("");
+  for (const r of rets) {
+    html += `<div class="h rh">${wd(r)} <b>${fmtDay(r)}</b></div>`;
+    for (const d of deps) {
+      const f = best[d + "|" + r];
+      if (!f) { html += `<div class="cell empty" data-k="">sem preço</div>`; continue; }
+      if (f.price > lim) { html += `<div class="cell over" data-k="${d}|${r}">${eur(f.price)}<small>${f.origin}</small></div>`; continue; }
+      let { bg, ink } = shade(f.price);
+      if (dark) ink = ["--seq-0", "--seq-1", "--seq-2"].some((s) => bg.includes(s)) ? "#ffffff" : "#0b0b0b";
+      html += `<div class="cell" data-k="${d}|${r}" style="background:${bg};color:${ink}">✓ ${eur(f.price)}<small>${f.origin}</small></div>`;
+    }
+  }
+  g.innerHTML = html;
+  g.querySelectorAll(".cell").forEach((c) => {
+    c.onmousemove = (e) => {
+      const f = best[c.dataset.k];
+      if (!f) return showTip(`Nenhum preço em cache para essa combinação.`, e.clientX, e.clientY);
+      showTip(`<b>${eur(f.price)}</b> · ${cfg.origin_names[f.origin] || f.origin} → ${cfg.destination_name}<br>
+        Ida ${fmtDay(f.departure_at)} (${wd(f.departure_at)}) · Volta ${fmtDay(f.return_at)} (${wd(f.return_at)})<br>
+        ${esc(f.airline)} · escalas ${stops(f.transfers)} / ${stops(f.return_transfers)}`, e.clientX, e.clientY);
+    };
+    c.onmouseleave = hideTip;
+  });
+  $("heatLegend").innerHTML = `<span>Até ${eur(lim)}: mais barato<span class="ramp">${seq.map((s) => `<i style="background:var(${s})"></i>`).join("")}</span>mais caro</span>
+    <span><span class="sw" style="background:var(--muted-cell);border:1px solid var(--ring)"></span>Acima do limite / sem preço</span>
+    <span>A sigla em cada célula é o aeroporto de saída</span>`;
+}
+
+function renderChart() {
+  const cfg = state.data.config, lim = cfg.max_price_eur;
+  const svg = $("chart");
+  const W = svg.clientWidth || 800, H = 280, m = { l: 52, r: 64, t: 12, b: 28 };
+  const origins = state.origin === "ALL" ? cfg.origins : [state.origin];
+  const color = (o) => `var(--s${cfg.origins.indexOf(o) + 1})`;
+  const pts = state.history.map((h) => ({ t: new Date(h.t), best: h.best || {} }));
+  if (pts.length < 2) {
+    svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle">O gráfico aparece após a segunda busca.</text>`;
+    $("chartLegend").innerHTML = ""; return;
+  }
+  const vals = pts.flatMap((p) => origins.map((o) => p.best[o]).filter((v) => v != null));
+  let y0 = Math.min(lim, ...vals), y1 = Math.max(lim, ...vals);
+  const pad = (y1 - y0) * 0.1 || 50; y0 = Math.max(0, Math.floor((y0 - pad) / 50) * 50); y1 = Math.ceil((y1 + pad) / 50) * 50;
+  const t0 = pts[0].t, t1 = pts[pts.length - 1].t;
+  const X = (t) => m.l + (W - m.l - m.r) * ((t - t0) / (t1 - t0 || 1));
+  const Y = (v) => m.t + (H - m.t - m.b) * (1 - (v - y0) / (y1 - y0));
+  const step = Math.max(50, Math.ceil((y1 - y0) / 5 / 50) * 50);
+  let s = "";
+  for (let v = y0; v <= y1; v += step)
+    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">€${v}</text>`;
+  const nT = Math.min(6, pts.length);
+  for (let i = 0; i < nT; i++) {
+    const t = new Date(+t0 + (t1 - t0) * i / (nT - 1 || 1));
+    s += `<text x="${X(t)}" y="${H - 8}" text-anchor="middle">${t.toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit" })}h</text>`;
+  }
+  s += `<line x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}" stroke="var(--axis)"/>`;
+  s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(lim)}" y2="${Y(lim)}" stroke="var(--good)" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="${W - m.r + 6}" y="${Y(lim) + 4}" style="fill:var(--good-text)">€${lim}</text>`;
+  for (const o of origins) {
+    let d = "", pen = false;
+    pts.forEach((p) => { const v = p.best[o]; if (v == null) { pen = false; return; } d += `${pen ? "L" : "M"}${X(p.t)},${Y(v)}`; pen = true; });
+    s += `<path d="${d}" fill="none" stroke="${color(o)}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const last = [...pts].reverse().find((p) => p.best[o] != null);
+    if (last) s += `<circle cx="${X(last.t)}" cy="${Y(last.best[o])}" r="4" fill="${color(o)}" stroke="var(--surface)" stroke-width="2"/>
+      <text x="${X(last.t) + 8}" y="${Y(last.best[o]) + 4}" style="fill:var(--ink)">${o}</text>`;
+  }
+  s += `<g id="xh" style="display:none"><line id="xhl" y1="${m.t}" y2="${H - m.b}" stroke="var(--axis)"/>${origins.map((o) =>
+        `<circle id="xh-${o}" r="4" fill="${color(o)}" stroke="var(--surface)" stroke-width="2"/>`).join("")}</g>
+        <rect x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="transparent" id="hit"/>`;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = s;
+  const hit = svg.querySelector("#hit"), xh = svg.querySelector("#xh");
+  hit.onmousemove = (e) => {
+    const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) * (W / r.width);
+    const t = +t0 + (x - m.l) / (W - m.l - m.r) * (t1 - t0);
+    const p = pts.reduce((a, b) => Math.abs(b.t - t) < Math.abs(a.t - t) ? b : a);
+    xh.style.display = ""; svg.querySelector("#xhl").setAttribute("x1", X(p.t)); svg.querySelector("#xhl").setAttribute("x2", X(p.t));
+    for (const o of origins) {
+      const c = svg.querySelector("#xh-" + o);
+      if (p.best[o] == null) { c.style.display = "none"; continue; }
+      c.style.display = ""; c.setAttribute("cx", X(p.t)); c.setAttribute("cy", Y(p.best[o]));
+    }
+    showTip(`${p.t.toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}<br>` + origins.map((o) =>
+      `<span class="sw" style="background:${color(o)}"></span>${cfg.origin_names[o] || o}: <b>${eur(p.best[o])}</b>`).join("<br>"), e.clientX, e.clientY);
+  };
+  hit.onmouseleave = () => { xh.style.display = "none"; hideTip(); };
+  $("chartLegend").innerHTML = origins.map((o) => `<span><span class="sw" style="background:${color(o)}"></span>${cfg.origin_names[o] || o} (${o})</span>`).join("") +
+    `<span><span class="sw" style="background:none;border-top:2px dashed var(--good);height:0;border-radius:0"></span>Limite ${eur(lim)}</span>`;
+}
+
+function renderTable() {
+  const cfg = state.data.config, lim = cfg.max_price_eur, only = $("onlyDeals").checked;
+  const rows = filtered().filter((f) => !only || f.price <= lim).slice(0, 100);
+  $("tblSub").textContent = `${rows.length} voo(s)${only ? ` até ${eur(lim)}` : ""} · ordenados pelo preço`;
+  $("tbody").innerHTML = rows.length ? rows.map((f) => `<tr>
+    <td class="price ${f.price <= lim ? "good" : ""}">${f.price <= lim ? "✓ " : ""}${eur(f.price)}</td>
+    <td>${esc(cfg.origin_names[f.origin] || f.origin)} (${esc(f.origin_airport)})</td>
+    <td>${wd(f.departure_at)} ${fmtDay(f.departure_at)}</td>
+    <td>${wd(f.return_at)} ${fmtDay(f.return_at)}</td>
+    <td>${stops(f.transfers)} / ${stops(f.return_transfers)}</td>
+    <td>${esc(f.airline)}</td>
+    <td><a href="${esc(f.link)}" target="_blank" rel="noopener">ver ↗</a></td></tr>`).join("")
+    : `<tr><td colspan="7" class="empty-state">Nenhum voo ${only ? `até ${eur(lim)} ` : ""}nesta busca.</td></tr>`;
+}
+
+function renderAll() { renderSeg(); renderHeat(); renderChart(); renderTable(); }
+
+async function load() {
+  const bust = "?t=" + Date.now();
+  try {
+    const [d, h] = await Promise.all([
+      fetch("data/latest.json" + bust).then((r) => r.json()),
+      fetch("data/history.json" + bust).then((r) => r.ok ? r.json() : []),
+    ]);
+    state.data = d; state.history = h;
+  } catch (e) {
+    $("notice").innerHTML = `<div class="notice">Ainda não há dados. A primeira busca roda na próxima hora cheia (ou dispare o workflow manualmente).</div>`;
+    return;
+  }
+  const notes = [];
+  if (state.data.mock) notes.push("Dados de exemplo (modo de teste), não são preços reais.");
+  if (state.data.errors?.length) notes.push(`${state.data.errors.length} consulta(s) falharam na última busca.`);
+  $("notice").innerHTML = notes.map((n) => `<div class="notice">${n}</div>`).join("");
+  renderTiles(); renderAll();
+}
+$("onlyDeals").onchange = renderTable;
+addEventListener("resize", () => state.data && renderChart());
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => state.data && renderHeat());
+load();
+setInterval(load, 10 * 60 * 1000);
+</script>
+</body>
+</html>
