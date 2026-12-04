@@ -90,6 +90,43 @@ def http_get_json(url: str, headers: dict | None = None, retries: int = 3):
 
 # ---------------------------------------------------------------- busca
 
+def diagnose(cfg: dict, token: str) -> None:
+    """Testa variacoes da consulta e mostra so contagens e amostras (sem tokens)."""
+    dep_m, ret_m = cfg["departure_from"][:7], cfg["return_from"][:7]
+    base = {"destination": cfg["destination"], "currency": cfg["currency"], "limit": 1000,
+            "sorting": "price", "unique": "false", "direct": "false"}
+    for origin in cfg["origins"]:
+        variants = {
+            "v3 ida+volta (atual)": {"departure_at": dep_m, "return_at": ret_m, "one_way": "false"},
+            "v3 ida+volta market=pt": {"departure_at": dep_m, "return_at": ret_m, "one_way": "false", "market": "pt"},
+            "v3 so mes de ida": {"departure_at": dep_m, "one_way": "false"},
+            "v3 so mes de ida market=pt": {"departure_at": dep_m, "one_way": "false", "market": "pt"},
+            "v3 so ida (one_way)": {"departure_at": dep_m, "one_way": "true"},
+            "v3 sem datas market=pt": {"one_way": "false", "market": "pt"},
+        }
+        for name, extra in variants.items():
+            url = f"{API_URL}?{urllib.parse.urlencode({'origin': origin, **base, **extra})}"
+            try:
+                p = http_get_json(url, headers={"X-Access-Token": token})
+                data = p.get("data") or []
+                sample = ", ".join(f"{(d.get('departure_at') or '')[:10]}>{(d.get('return_at') or '-')[:10]} "
+                                   f"€{d.get('price')}" for d in data[:3])
+                print(f"{origin} | {name}: {len(data)} resultados | success={p.get('success')} | {sample}")
+            except Exception as e:
+                print(f"{origin} | {name}: ERRO {e}")
+            time.sleep(0.3)
+        url = ("https://api.travelpayouts.com/v2/prices/latest?" + urllib.parse.urlencode({
+            "origin": origin, "destination": cfg["destination"], "currency": cfg["currency"],
+            "period_type": "year", "one_way": "false", "limit": 1000, "show_to_affiliates": "true"}))
+        try:
+            p = http_get_json(url, headers={"X-Access-Token": token})
+            data = p.get("data") or []
+            sample = ", ".join(f"{d.get('depart_date')}>{d.get('return_date')} €{d.get('value')}" for d in data[:3])
+            print(f"{origin} | v2 latest (ano todo): {len(data)} resultados | {sample}")
+        except Exception as e:
+            print(f"{origin} | v2 latest: ERRO {e}")
+
+
 def fetch_prices(token: str, origin: str, destination: str, departure_at: str,
                  return_at: str, currency: str) -> list[dict]:
     params = {
@@ -270,9 +307,13 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--mock", action="store_true", help="usa dados de exemplo")
     ap.add_argument("--no-send", action="store_true", help="não envia ao Telegram")
+    ap.add_argument("--diagnose", action="store_true", help="testa variações da consulta e sai")
     args = ap.parse_args()
 
     cfg = load_json(CONFIG_PATH, None)
+    if args.diagnose:
+        diagnose(cfg, os.environ["TRAVELPAYOUTS_TOKEN"])
+        return 0
     now = datetime.now(timezone.utc)
 
     if now.astimezone(LISBON_TZ).date().isoformat() > cfg["departure_to"]:

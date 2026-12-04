@@ -3,7 +3,12 @@ name: Monitor de voos
 on:
   schedule:
     - cron: "7 * * * *"   # a cada hora (minuto 7, fora do pico do GitHub)
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      diagnostico:
+        description: "Só testar a consulta de preços (não envia Telegram nem salva dados)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -23,7 +28,14 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Diagnóstico da consulta
+        if: ${{ inputs.diagnostico }}
+        env:
+          TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
+        run: python scripts/monitor.py --diagnose
+
       - name: Buscar voos e avisar no Telegram
+        if: ${{ !inputs.diagnostico }}
         env:
           TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -32,6 +44,7 @@ jobs:
         run: python scripts/monitor.py
 
       - name: Salvar dados do painel
+        if: ${{ !inputs.diagnostico }}
         run: |
           git config user.name "monitor-voos"
           git config user.email "monitor-voos@users.noreply.github.com"
