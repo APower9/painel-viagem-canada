@@ -4,7 +4,7 @@ Busca, de hora em hora, voos de **ida e volta** saindo de **Porto (OPO)** ou **L
 
 - Ida entre **18/12/2026 e 25/12/2026**
 - Volta entre **01/01/2027 e 03/01/2027**
-- Limite: **€700 por pessoa**, ida e volta
+- Limite: **€950 por pessoa**, ida e volta
 
 Os voos dentro do limite são enviados ao grupo do Telegram **Viagem Canada**, e o painel (GitHub Pages) mostra o menor preço por combinação de datas, a evolução dos preços e a lista de voos.
 

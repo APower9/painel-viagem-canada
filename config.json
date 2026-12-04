@@ -7,7 +7,7 @@
   "departure_to": "2026-12-25",
   "return_from": "2027-01-01",
   "return_to": "2027-01-03",
-  "max_price_eur": 700,
+  "max_price_eur": 950,
   "currency": "eur",
   "max_flights_in_message": 10,
   "notify_when_empty": false,
