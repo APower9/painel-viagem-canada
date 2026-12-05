@@ -266,7 +266,10 @@ def build_offers(cfg: dict, stored: dict) -> list[dict]:
                 "link": o["link"], "link_back": b["link"],
                 "checked_at": min(o["checked_at"], b["checked_at"]),
             })
-    return sorted(offers, key=lambda f: f["price"])
+    unique = {}
+    for f in sorted(offers, key=lambda f: f["price"]):
+        unique.setdefault(offer_key(f), f)  # o Google às vezes repete o mesmo itinerário
+    return list(unique.values())
 
 
 # ---------------------------------------------------------------- telegram
