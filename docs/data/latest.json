@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-06T03:09:37+00:00",
+  "checked_at": "2026-12-06T13:15:52+00:00",
   "source": "Google Flights (SerpApi) v2",
   "mock": false,
   "config": {
@@ -57,12 +57,12 @@
     "OPO": 903.0,
     "LIS": 913.0
   },
-  "deal_count": 39,
-  "flight_count": 169,
+  "deal_count": 65,
+  "flight_count": 225,
   "coverage": {
     "checked": 8,
     "total": 35,
-    "ever": 24,
+    "ever": 28,
     "window_hours": 12
   },
   "combos": {
@@ -209,6 +209,30 @@
       "lowest": 903.0,
       "price_level": null,
       "typical_range": null
+    },
+    "RT|2026-12-22|2027-01-02": {
+      "checked_at": "2026-12-06T13:15:52+00:00",
+      "lowest": 903.0,
+      "price_level": null,
+      "typical_range": null
+    },
+    "RT|2026-12-22|2027-01-03": {
+      "checked_at": "2026-12-06T13:15:52+00:00",
+      "lowest": 903.0,
+      "price_level": null,
+      "typical_range": null
+    },
+    "RT|2026-12-23|2027-01-01": {
+      "checked_at": "2026-12-06T13:15:52+00:00",
+      "lowest": 903.0,
+      "price_level": null,
+      "typical_range": null
+    },
+    "RT|2026-12-23|2027-01-02": {
+      "checked_at": "2026-12-06T13:15:52+00:00",
+      "lowest": 903.0,
+      "price_level": null,
+      "typical_range": null
     }
   },
   "errors": [],
@@ -304,6 +328,98 @@
       "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIyagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
       "link_back": null,
       "checked_at": "2026-12-06T03:09:37+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "OPO",
+      "origin_airport": "OPO",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 903.0,
+      "airline": "Turkish Airlines",
+      "flight_number": "TK 1452 / TK 203",
+      "departure_at": "2026-12-22T16:10",
+      "departure_date": "2026-12-22",
+      "return_date": "2027-01-02",
+      "return_at": "2027-01-02",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "IST"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIyagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDJqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "OPO",
+      "origin_airport": "OPO",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 903.0,
+      "airline": "Turkish Airlines",
+      "flight_number": "TK 1452 / TK 203",
+      "departure_at": "2026-12-22T16:10",
+      "departure_date": "2026-12-22",
+      "return_date": "2027-01-03",
+      "return_at": "2027-01-03",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "IST"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIyagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDNqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "OPO",
+      "origin_airport": "OPO",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 903.0,
+      "airline": "Turkish Airlines",
+      "flight_number": "TK 1452 / TK 203",
+      "departure_at": "2026-12-23T16:25",
+      "departure_date": "2026-12-23",
+      "return_date": "2027-01-01",
+      "return_at": "2027-01-01",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "IST"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIzagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "OPO",
+      "origin_airport": "OPO",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 903.0,
+      "airline": "Turkish Airlines",
+      "flight_number": "TK 1452 / TK 203",
+      "departure_at": "2026-12-23T16:25",
+      "departure_date": "2026-12-23",
+      "return_date": "2027-01-02",
+      "return_at": "2027-01-02",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "IST"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIzagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDJqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
     },
     {
       "kind": "rt",
@@ -445,6 +561,52 @@
     },
     {
       "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 913.0,
+      "airline": "Turkish Airlines",
+      "flight_number": "TK 1780 / TK 203",
+      "departure_at": "2026-12-22T05:55",
+      "departure_date": "2026-12-22",
+      "return_date": "2027-01-02",
+      "return_at": "2027-01-02",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "IST"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIyagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDJqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 913.0,
+      "airline": "Turkish Airlines",
+      "flight_number": "TK 1780 / TK 203",
+      "departure_at": "2026-12-22T05:55",
+      "departure_date": "2026-12-22",
+      "return_date": "2027-01-03",
+      "return_at": "2027-01-03",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "IST"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIyagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDNqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
       "origin": "OPO",
       "origin_airport": "OPO",
       "destination_airport": "SEA",
@@ -515,6 +677,52 @@
     },
     {
       "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 921.0,
+      "airline": "Lufthansa",
+      "flight_number": "LH 1173 / LH 490",
+      "departure_at": "2026-12-23T05:00",
+      "departure_date": "2026-12-23",
+      "return_date": "2027-01-01",
+      "return_at": "2027-01-01",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "FRA"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIzagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 921.0,
+      "airline": "Lufthansa",
+      "flight_number": "LH 1173 / LH 490",
+      "departure_at": "2026-12-23T05:00",
+      "departure_date": "2026-12-23",
+      "return_date": "2027-01-02",
+      "return_at": "2027-01-02",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "FRA"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIzagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDJqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
       "origin": "OPO",
       "origin_airport": "OPO",
       "destination_airport": "SEA",
@@ -535,6 +743,53 @@
       "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIxagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
       "link_back": null,
       "checked_at": "2026-12-06T03:09:37+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "OPO",
+      "origin_airport": "OPO",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 925.0,
+      "airline": "Lufthansa + United",
+      "flight_number": "LH 1179 / UA 59 / UA 2159",
+      "departure_at": "2026-12-22T06:00",
+      "departure_date": "2026-12-22",
+      "return_date": "2027-01-03",
+      "return_at": "2027-01-03",
+      "transfers": 2,
+      "return_transfers": null,
+      "layovers": [
+        "FRA",
+        "SFO"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIyagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDNqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "OPO",
+      "origin_airport": "OPO",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 925.0,
+      "airline": "Air France + Delta",
+      "flight_number": "AF 1517 / DL 81",
+      "departure_at": "2026-12-23T05:55",
+      "departure_date": "2026-12-23",
+      "return_date": "2027-01-01",
+      "return_at": "2027-01-01",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "CDG"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIzagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
     },
     {
       "kind": "rt",
@@ -607,6 +862,76 @@
     },
     {
       "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 932.0,
+      "airline": "Lufthansa",
+      "flight_number": "LH 1781 / LH 488",
+      "departure_at": "2026-12-23T06:00",
+      "departure_date": "2026-12-23",
+      "return_date": "2027-01-01",
+      "return_at": "2027-01-01",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "MUC"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIzagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 932.0,
+      "airline": "Lufthansa",
+      "flight_number": "LH 1781 / LH 488",
+      "departure_at": "2026-12-23T06:00",
+      "departure_date": "2026-12-23",
+      "return_date": "2027-01-02",
+      "return_at": "2027-01-02",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "MUC"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIzagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDJqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 936.0,
+      "airline": "Lufthansa + Air Canada",
+      "flight_number": "LH 1173 / LH 492 / AC 8804",
+      "departure_at": "2026-12-23T05:00",
+      "departure_date": "2026-12-23",
+      "return_date": "2027-01-02",
+      "return_at": "2027-01-02",
+      "transfers": 2,
+      "return_transfers": null,
+      "layovers": [
+        "FRA",
+        "YVR"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIzagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDJqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
       "origin": "OPO",
       "origin_airport": "OPO",
       "destination_airport": "SEA",
@@ -673,6 +998,75 @@
       "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIyagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
       "link_back": null,
       "checked_at": "2026-12-06T03:09:37+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 941.0,
+      "airline": "Lufthansa",
+      "flight_number": "LH 1779 / LH 488",
+      "departure_at": "2026-12-22T14:20",
+      "departure_date": "2026-12-22",
+      "return_date": "2027-01-02",
+      "return_at": "2027-01-02",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "MUC"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIyagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDJqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 941.0,
+      "airline": "Lufthansa",
+      "flight_number": "LH 1779 / LH 488",
+      "departure_at": "2026-12-22T14:20",
+      "departure_date": "2026-12-22",
+      "return_date": "2027-01-03",
+      "return_at": "2027-01-03",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "MUC"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIyagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDNqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 941.0,
+      "airline": "British Airways",
+      "flight_number": "BA 511 / BA 53",
+      "departure_at": "2026-12-23T18:35",
+      "departure_date": "2026-12-23",
+      "return_date": "2027-01-01",
+      "return_at": "2027-01-01",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "LHR"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIzagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
     },
     {
       "kind": "rt",
@@ -791,6 +1185,76 @@
     },
     {
       "kind": "rt",
+      "origin": "OPO",
+      "origin_airport": "OPO",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 945.0,
+      "airline": "United",
+      "flight_number": "UA 145 / UA 1197 / UA 2651",
+      "departure_at": "2026-12-22T12:35",
+      "departure_date": "2026-12-22",
+      "return_date": "2027-01-03",
+      "return_at": "2027-01-03",
+      "transfers": 2,
+      "return_transfers": null,
+      "layovers": [
+        "EWR",
+        "DEN"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIyagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDNqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "OPO",
+      "origin_airport": "OPO",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 945.0,
+      "airline": "United",
+      "flight_number": "UA 145 / UA 573",
+      "departure_at": "2026-12-22T12:35",
+      "departure_date": "2026-12-22",
+      "return_date": "2027-01-03",
+      "return_at": "2027-01-03",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "EWR"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIyagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDNqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 946.0,
+      "airline": "Turkish Airlines",
+      "flight_number": "TK 1780 / TK 203",
+      "departure_at": "2026-12-23T05:55",
+      "departure_date": "2026-12-23",
+      "return_date": "2027-01-02",
+      "return_at": "2027-01-02",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "IST"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIzagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDJqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
       "origin": "LIS",
       "origin_airport": "LIS",
       "destination_airport": "SEA",
@@ -811,6 +1275,29 @@
       "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIyagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
       "link_back": null,
       "checked_at": "2026-12-06T03:09:37+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 949.0,
+      "airline": "Icelandair",
+      "flight_number": "FI 955 / FI 681",
+      "departure_at": "2026-12-22T12:00",
+      "departure_date": "2026-12-22",
+      "return_date": "2027-01-02",
+      "return_at": "2027-01-02",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "KEF"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIyagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDJqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
     },
     {
       "kind": "rt",
@@ -1120,6 +1607,144 @@
       "origin_airport": "LIS",
       "destination_airport": "SEA",
       "alt_airport": true,
+      "price": 950.0,
+      "airline": "United",
+      "flight_number": "UA 943 / UA 1128",
+      "departure_at": "2026-12-22T12:20",
+      "departure_date": "2026-12-22",
+      "return_date": "2027-01-02",
+      "return_at": "2027-01-02",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "IAD"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIyagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDJqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 950.0,
+      "airline": "Lufthansa",
+      "flight_number": "LH 1167 / LH 490",
+      "departure_at": "2026-12-22T12:20",
+      "departure_date": "2026-12-22",
+      "return_date": "2027-01-02",
+      "return_at": "2027-01-02",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "FRA"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIyagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDJqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 950.0,
+      "airline": "United",
+      "flight_number": "UA 943 / UA 1128",
+      "departure_at": "2026-12-22T12:20",
+      "departure_date": "2026-12-22",
+      "return_date": "2027-01-03",
+      "return_at": "2027-01-03",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "IAD"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIyagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDNqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 950.0,
+      "airline": "Lufthansa",
+      "flight_number": "LH 1167 / LH 490",
+      "departure_at": "2026-12-22T12:20",
+      "departure_date": "2026-12-22",
+      "return_date": "2027-01-03",
+      "return_at": "2027-01-03",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "FRA"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIyagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDNqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 950.0,
+      "airline": "United",
+      "flight_number": "UA 943 / UA 1128",
+      "departure_at": "2026-12-23T12:20",
+      "departure_date": "2026-12-23",
+      "return_date": "2027-01-01",
+      "return_at": "2027-01-01",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "IAD"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIzagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 950.0,
+      "airline": "United",
+      "flight_number": "UA 943 / UA 1128",
+      "departure_at": "2026-12-23T12:20",
+      "departure_date": "2026-12-23",
+      "return_date": "2027-01-02",
+      "return_at": "2027-01-02",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "IAD"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIzagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDJqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "SEA",
+      "alt_airport": true,
       "price": 952.0,
       "airline": "Air Canada",
       "flight_number": "AC 811 / AC 543",
@@ -1167,6 +1792,100 @@
       "origin_airport": "LIS",
       "destination_airport": "SEA",
       "alt_airport": true,
+      "price": 952.0,
+      "airline": "Air Canada",
+      "flight_number": "AC 811 / AC 543",
+      "departure_at": "2026-12-23T11:20",
+      "departure_date": "2026-12-23",
+      "return_date": "2027-01-01",
+      "return_at": "2027-01-01",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "YYZ"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIzagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 952.0,
+      "airline": "Air Canada",
+      "flight_number": "AC 811 / AC 543",
+      "departure_at": "2026-12-23T11:20",
+      "departure_date": "2026-12-23",
+      "return_date": "2027-01-02",
+      "return_at": "2027-01-02",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "YYZ"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIzagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDJqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 956.0,
+      "airline": "Air Canada",
+      "flight_number": "AC 811 / AC 117 / AC 8810",
+      "departure_at": "2026-12-22T11:20",
+      "departure_date": "2026-12-22",
+      "return_date": "2027-01-02",
+      "return_at": "2027-01-02",
+      "transfers": 2,
+      "return_transfers": null,
+      "layovers": [
+        "YYZ",
+        "YVR"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIyagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDJqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 956.0,
+      "airline": "Air Canada",
+      "flight_number": "AC 811 / AC 115 / AC 8810",
+      "departure_at": "2026-12-22T11:20",
+      "departure_date": "2026-12-22",
+      "return_date": "2027-01-02",
+      "return_at": "2027-01-02",
+      "transfers": 2,
+      "return_transfers": null,
+      "layovers": [
+        "YYZ",
+        "YVR"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIyagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDJqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "SEA",
+      "alt_airport": true,
       "price": 961.0,
       "airline": "Air Canada",
       "flight_number": "AC 811 / AC 117 / AC 8810",
@@ -1184,6 +1903,54 @@
       "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIxagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDNqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
       "link_back": null,
       "checked_at": "2026-12-06T03:09:37+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 961.0,
+      "airline": "Air Canada",
+      "flight_number": "AC 811 / AC 117 / AC 8810",
+      "departure_at": "2026-12-22T11:20",
+      "departure_date": "2026-12-22",
+      "return_date": "2027-01-03",
+      "return_at": "2027-01-03",
+      "transfers": 2,
+      "return_transfers": null,
+      "layovers": [
+        "YYZ",
+        "YVR"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIyagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDNqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 961.0,
+      "airline": "Air Canada",
+      "flight_number": "AC 811 / AC 115 / AC 8810",
+      "departure_at": "2026-12-22T11:20",
+      "departure_date": "2026-12-22",
+      "return_date": "2027-01-03",
+      "return_at": "2027-01-03",
+      "transfers": 2,
+      "return_transfers": null,
+      "layovers": [
+        "YYZ",
+        "YVR"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIyagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDNqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
     },
     {
       "kind": "rt",
@@ -1279,6 +2046,52 @@
       "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIxagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
       "link_back": null,
       "checked_at": "2026-12-06T03:09:37+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 967.0,
+      "airline": "Delta",
+      "flight_number": "DL 125 / DL 797",
+      "departure_at": "2026-12-23T11:15",
+      "departure_date": "2026-12-23",
+      "return_date": "2027-01-01",
+      "return_at": "2027-01-01",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "BOS"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIzagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 975.0,
+      "airline": "British Airways",
+      "flight_number": "BA 503 / BA 49",
+      "departure_at": "2026-12-23T10:45",
+      "departure_date": "2026-12-23",
+      "return_date": "2027-01-01",
+      "return_at": "2027-01-01",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "LHR"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIzagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
     },
     {
       "kind": "rt",
@@ -1509,6 +2322,29 @@
       "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIxagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDNqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
       "link_back": null,
       "checked_at": "2026-12-06T03:09:37+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 992.0,
+      "airline": "British Airways",
+      "flight_number": "BA 503 / BA 49",
+      "departure_at": "2026-12-23T10:45",
+      "departure_date": "2026-12-23",
+      "return_date": "2027-01-02",
+      "return_at": "2027-01-02",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "LHR"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIzagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDJqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
     },
     {
       "kind": "rt",
@@ -1839,6 +2675,30 @@
       "origin_airport": "LIS",
       "destination_airport": "YVR",
       "alt_airport": false,
+      "price": 1055.0,
+      "airline": "Lufthansa + Air Canada",
+      "flight_number": "LH 1173 / LH 490 / AC 8807",
+      "departure_at": "2026-12-23T05:00",
+      "departure_date": "2026-12-23",
+      "return_date": "2027-01-01",
+      "return_at": "2027-01-01",
+      "transfers": 2,
+      "return_transfers": null,
+      "layovers": [
+        "FRA",
+        "SEA"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIzagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "YVR",
+      "alt_airport": false,
       "price": 1062.0,
       "airline": "Lufthansa + Air Canada",
       "flight_number": "LH 1167 / LH 490 / AC 8807",
@@ -1902,6 +2762,75 @@
       "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIxagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDNqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
       "link_back": null,
       "checked_at": "2026-12-06T03:09:37+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "OPO",
+      "origin_airport": "OPO",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 1090.0,
+      "airline": "Air France",
+      "flight_number": "AF 1517 / AF 76",
+      "departure_at": "2026-12-22T05:55",
+      "departure_date": "2026-12-22",
+      "return_date": "2027-01-02",
+      "return_at": "2027-01-02",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "CDG"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIyagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDJqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "OPO",
+      "origin_airport": "OPO",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 1090.0,
+      "airline": "Air France",
+      "flight_number": "AF 1517 / AF 76",
+      "departure_at": "2026-12-22T05:55",
+      "departure_date": "2026-12-22",
+      "return_date": "2027-01-03",
+      "return_at": "2027-01-03",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "CDG"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIyagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDNqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "OPO",
+      "origin_airport": "OPO",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 1090.0,
+      "airline": "Air France + Delta",
+      "flight_number": "AF 1517 / DL 81",
+      "departure_at": "2026-12-23T05:55",
+      "departure_date": "2026-12-23",
+      "return_date": "2027-01-02",
+      "return_at": "2027-01-02",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "CDG"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIzagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDJqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
     },
     {
       "kind": "rt",
@@ -1994,6 +2923,29 @@
       "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTE4agcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
       "link_back": null,
       "checked_at": "2026-12-05T03:33:31+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 1116.0,
+      "airline": "Delta",
+      "flight_number": "DL 125 / DL 797",
+      "departure_at": "2026-12-22T11:15",
+      "departure_date": "2026-12-22",
+      "return_date": "2027-01-02",
+      "return_at": "2027-01-02",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "BOS"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIyagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDJqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
     },
     {
       "kind": "rt",
@@ -2158,6 +3110,52 @@
     },
     {
       "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 1147.0,
+      "airline": "British Airways",
+      "flight_number": "BA 503 / BA 49",
+      "departure_at": "2026-12-22T10:40",
+      "departure_date": "2026-12-22",
+      "return_date": "2027-01-02",
+      "return_at": "2027-01-02",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "LHR"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIyagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDJqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 1147.0,
+      "airline": "British Airways",
+      "flight_number": "BA 503 / BA 49",
+      "departure_at": "2026-12-22T10:40",
+      "departure_date": "2026-12-22",
+      "return_date": "2027-01-03",
+      "return_at": "2027-01-03",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "LHR"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIyagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDNqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
       "origin": "OPO",
       "origin_airport": "OPO",
       "destination_airport": "SEA",
@@ -2178,6 +3176,29 @@
       "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDJqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
       "link_back": null,
       "checked_at": "2026-12-05T21:50:49+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "OPO",
+      "origin_airport": "OPO",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 1156.0,
+      "airline": "KLM + Delta",
+      "flight_number": "KL 1570 / DL 143",
+      "departure_at": "2026-12-22T05:00",
+      "departure_date": "2026-12-22",
+      "return_date": "2027-01-02",
+      "return_at": "2027-01-02",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "AMS"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIyagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDJqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
     },
     {
       "kind": "rt",
@@ -2273,6 +3294,29 @@
       "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTE4agcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDNqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
       "link_back": null,
       "checked_at": "2026-12-05T13:12:16+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "OPO",
+      "origin_airport": "OPO",
+      "destination_airport": "YVR",
+      "alt_airport": false,
+      "price": 1176.0,
+      "airline": "Lufthansa",
+      "flight_number": "LH 1179 / LH 492",
+      "departure_at": "2026-12-23T06:00",
+      "departure_date": "2026-12-23",
+      "return_date": "2027-01-01",
+      "return_at": "2027-01-01",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "FRA"
+      ],
+      "via_usa": false,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIzagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
     },
     {
       "kind": "rt",
@@ -2636,6 +3680,29 @@
       "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTI0agcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
       "link_back": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTAzagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
       "checked_at": "2026-12-04T18:52:49+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "OPO",
+      "origin_airport": "OPO",
+      "destination_airport": "YVR",
+      "alt_airport": false,
+      "price": 1218.0,
+      "airline": "Air France",
+      "flight_number": "AF 1517 / AF 374",
+      "departure_at": "2026-12-22T05:55",
+      "departure_date": "2026-12-22",
+      "return_date": "2027-01-03",
+      "return_at": "2027-01-03",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "CDG"
+      ],
+      "via_usa": false,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIyagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDNqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
     },
     {
       "kind": "2x_ida",
@@ -3215,6 +4282,29 @@
     },
     {
       "kind": "rt",
+      "origin": "OPO",
+      "origin_airport": "OPO",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 1246.0,
+      "airline": "KLM + Delta",
+      "flight_number": "KL 1570 / DL 143",
+      "departure_at": "2026-12-23T05:00",
+      "departure_date": "2026-12-23",
+      "return_date": "2027-01-02",
+      "return_at": "2027-01-02",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "AMS"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIzagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDJqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
       "origin": "LIS",
       "origin_airport": "LIS",
       "destination_airport": "YVR",
@@ -3239,6 +4329,30 @@
     },
     {
       "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "YVR",
+      "alt_airport": false,
+      "price": 1252.0,
+      "airline": "Lufthansa + Air Canada",
+      "flight_number": "LH 1781 / LH 488 / AC 8807",
+      "departure_at": "2026-12-23T06:00",
+      "departure_date": "2026-12-23",
+      "return_date": "2027-01-02",
+      "return_at": "2027-01-02",
+      "transfers": 2,
+      "return_transfers": null,
+      "layovers": [
+        "MUC",
+        "SEA"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIzagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDJqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
       "origin": "OPO",
       "origin_airport": "OPO",
       "destination_airport": "YVR",
@@ -3260,6 +4374,30 @@
       "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTE5agcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDNqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
       "link_back": null,
       "checked_at": "2026-12-05T21:50:49+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "BLI",
+      "alt_airport": true,
+      "price": 1262.0,
+      "airline": "British Airways + Alaska",
+      "flight_number": "BA 511 / BA 53 / AS 3294",
+      "departure_at": "2026-12-23T18:35",
+      "departure_date": "2026-12-23",
+      "return_date": "2027-01-01",
+      "return_at": "2027-01-01",
+      "transfers": 2,
+      "return_transfers": null,
+      "layovers": [
+        "LHR",
+        "SEA"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIzagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
     },
     {
       "kind": "rt",
@@ -3353,6 +4491,53 @@
       "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIyagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
       "link_back": null,
       "checked_at": "2026-12-06T03:09:37+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "BLI",
+      "alt_airport": true,
+      "price": 1283.0,
+      "airline": "Icelandair + Alaska",
+      "flight_number": "FI 955 / FI 681 / AS 3219",
+      "departure_at": "2026-12-22T12:00",
+      "departure_date": "2026-12-22",
+      "return_date": "2027-01-02",
+      "return_at": "2027-01-02",
+      "transfers": 2,
+      "return_transfers": null,
+      "layovers": [
+        "KEF",
+        "SEA"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIyagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDJqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "OPO",
+      "origin_airport": "OPO",
+      "destination_airport": "YVR",
+      "alt_airport": false,
+      "price": 1283.0,
+      "airline": "Air France",
+      "flight_number": "AF 1517 / AF 374",
+      "departure_at": "2026-12-22T05:55",
+      "departure_date": "2026-12-22",
+      "return_date": "2027-01-02",
+      "return_at": "2027-01-02",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "CDG"
+      ],
+      "via_usa": false,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIyagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDJqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
     },
     {
       "kind": "rt",
@@ -3520,6 +4705,30 @@
     },
     {
       "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "BLI",
+      "alt_airport": true,
+      "price": 1381.0,
+      "airline": "British Airways + Alaska",
+      "flight_number": "BA 503 / BA 49 / AS 3219",
+      "departure_at": "2026-12-23T10:45",
+      "departure_date": "2026-12-23",
+      "return_date": "2027-01-02",
+      "return_at": "2027-01-02",
+      "transfers": 2,
+      "return_transfers": null,
+      "layovers": [
+        "LHR",
+        "SEA"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIzagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDJqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
       "origin": "OPO",
       "origin_airport": "OPO",
       "destination_airport": "YVR",
@@ -3594,6 +4803,29 @@
       "kind": "rt",
       "origin": "LIS",
       "origin_airport": "LIS",
+      "destination_airport": "YVR",
+      "alt_airport": false,
+      "price": 1385.0,
+      "airline": "Lufthansa",
+      "flight_number": "LH 1173 / LH 492",
+      "departure_at": "2026-12-22T05:00",
+      "departure_date": "2026-12-22",
+      "return_date": "2027-01-03",
+      "return_at": "2027-01-03",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "FRA"
+      ],
+      "via_usa": false,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIyagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDNqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
       "destination_airport": "SEA",
       "alt_airport": true,
       "price": 1400.0,
@@ -3612,6 +4844,29 @@
       "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIyagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
       "link_back": null,
       "checked_at": "2026-12-06T03:09:37+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "OPO",
+      "origin_airport": "OPO",
+      "destination_airport": "YVR",
+      "alt_airport": false,
+      "price": 1411.0,
+      "airline": "Lufthansa",
+      "flight_number": "LH 1179 / LH 492",
+      "departure_at": "2026-12-23T06:00",
+      "departure_date": "2026-12-23",
+      "return_date": "2027-01-02",
+      "return_at": "2027-01-02",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "FRA"
+      ],
+      "via_usa": false,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIzagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDJqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
     },
     {
       "kind": "rt",
@@ -3659,6 +4914,76 @@
       "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTE5agcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDNqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
       "link_back": null,
       "checked_at": "2026-12-05T21:50:49+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 1444.0,
+      "airline": "Icelandair",
+      "flight_number": "FI 955 / FI 681",
+      "departure_at": "2026-12-22T12:00",
+      "departure_date": "2026-12-22",
+      "return_date": "2027-01-03",
+      "return_at": "2027-01-03",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "KEF"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIyagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDNqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "LIS",
+      "origin_airport": "LIS",
+      "destination_airport": "BLI",
+      "alt_airport": true,
+      "price": 1514.0,
+      "airline": "British Airways + Alaska",
+      "flight_number": "BA 511 / BA 53 / AS 3294",
+      "departure_at": "2026-12-23T18:35",
+      "departure_date": "2026-12-23",
+      "return_date": "2027-01-02",
+      "return_at": "2027-01-02",
+      "transfers": 2,
+      "return_transfers": null,
+      "layovers": [
+        "LHR",
+        "SEA"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIzagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDJqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "OPO",
+      "origin_airport": "OPO",
+      "destination_airport": "YVR",
+      "alt_airport": false,
+      "price": 1526.0,
+      "airline": "Lufthansa",
+      "flight_number": "LH 1179 / LH 492",
+      "departure_at": "2026-12-22T06:00",
+      "departure_date": "2026-12-22",
+      "return_date": "2027-01-02",
+      "return_at": "2027-01-02",
+      "transfers": 1,
+      "return_transfers": null,
+      "layovers": [
+        "FRA"
+      ],
+      "via_usa": false,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI2LTEyLTIyagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMDJqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-06T13:15:52+00:00"
     },
     {
       "kind": "rt",
