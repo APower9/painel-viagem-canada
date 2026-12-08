@@ -171,21 +171,33 @@ def fetch_item(cfg: dict, key: str, item: str, checked_at: str) -> dict:
     dests = ",".join([cfg["destination"], *cfg.get("alt_destinations", [])])
     kind, *dates = item.split("|")
     if kind == "RT":
-        payload = google_search(key, cfg, origins, dests, dates[0], dates[1])
+        payloads = [google_search(key, cfg, origins, dests, dates[0], dates[1])]
     elif kind == "OUT":
-        payload = google_search(key, cfg, origins, dests, dates[0], None)
+        payloads = [google_search(key, cfg, origins, dests, dates[0], None)]
     else:  # BACK
-        payload = google_search(key, cfg, dests, origins, dates[0], None)
-    link = (payload.get("search_metadata") or {}).get("google_flights_url") or "https://www.google.com/travel/flights"
-    its = [parse_itinerary(i, link, checked_at)
-           for i in (payload.get("best_flights") or []) + (payload.get("other_flights") or [])]
-    its = sorted((i for i in its if i), key=lambda i: i["price"])[:15]
-    insights = payload.get("price_insights") or {}
+        payloads = [google_search(key, cfg, dests, origins, dates[0], None)]
+
+    def itineraries(payload):
+        link = (payload.get("search_metadata") or {}).get("google_flights_url") or "https://www.google.com/travel/flights"
+        return [i for i in (parse_itinerary(x, link, checked_at) for x in
+                            (payload.get("best_flights") or []) + (payload.get("other_flights") or [])) if i]
+
+    its = itineraries(payloads[0])
+    if not its and kind == "RT" and len(cfg["origins"]) > 1:
+        # plano B: a consulta com varios aeroportos as vezes volta vazia; tenta cada origem
+        print(f"  {item}: consulta combinada vazia ({payloads[0].get('error', 'sem erro')}); tentando por origem")
+        for origin in cfg["origins"]:
+            p = google_search(key, cfg, origin, dests, dates[0], dates[1])
+            payloads.append(p)
+            its += itineraries(p)
+    its = sorted(its, key=lambda i: i["price"])[:15]
+    insights = next((p["price_insights"] for p in payloads if p.get("price_insights")), {})
     return {
         "checked_at": checked_at,
         "lowest": its[0]["price"] if its else None,
         "price_level": insights.get("price_level"),
         "typical_range": insights.get("typical_price_range"),
+        "note": next((p["error"] for p in payloads if p.get("error")), None),
         "itineraries": its,
     }
 
