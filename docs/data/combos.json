@@ -1,6 +1,6 @@
 {
   "BACK|2027-01-31": {
-    "checked_at": "2026-12-08T00:31:28+00:00",
+    "checked_at": "2026-12-08T00:32:50+00:00",
     "lowest": 409.0,
     "price_level": null,
     "typical_range": null,
@@ -21,7 +21,7 @@
         "duration": 1605,
         "via_usa": false,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTMxagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-08T00:31:28+00:00"
+        "checked_at": "2026-12-08T00:32:50+00:00"
       },
       {
         "from": "YVR",
@@ -39,7 +39,7 @@
         "duration": 1605,
         "via_usa": false,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTMxagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-08T00:31:28+00:00"
+        "checked_at": "2026-12-08T00:32:50+00:00"
       },
       {
         "from": "YVR",
@@ -57,7 +57,7 @@
         "duration": 1060,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTMxagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-08T00:31:28+00:00"
+        "checked_at": "2026-12-08T00:32:50+00:00"
       },
       {
         "from": "YVR",
@@ -75,7 +75,7 @@
         "duration": 1305,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTMxagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-08T00:31:28+00:00"
+        "checked_at": "2026-12-08T00:32:50+00:00"
       },
       {
         "from": "YVR",
@@ -92,7 +92,7 @@
         "duration": 1010,
         "via_usa": false,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTMxagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-08T00:31:28+00:00"
+        "checked_at": "2026-12-08T00:32:50+00:00"
       },
       {
         "from": "SEA",
@@ -109,7 +109,7 @@
         "duration": 2165,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTMxagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-08T00:31:28+00:00"
+        "checked_at": "2026-12-08T00:32:50+00:00"
       },
       {
         "from": "SEA",
@@ -126,7 +126,7 @@
         "duration": 1085,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTMxagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-08T00:31:28+00:00"
+        "checked_at": "2026-12-08T00:32:50+00:00"
       },
       {
         "from": "SEA",
@@ -143,7 +143,7 @@
         "duration": 1030,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTMxagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-08T00:31:28+00:00"
+        "checked_at": "2026-12-08T00:32:50+00:00"
       },
       {
         "from": "SEA",
@@ -160,7 +160,7 @@
         "duration": 989,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTMxagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-08T00:31:28+00:00"
+        "checked_at": "2026-12-08T00:32:50+00:00"
       },
       {
         "from": "SEA",
@@ -177,7 +177,7 @@
         "duration": 975,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTMxagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-08T00:31:28+00:00"
+        "checked_at": "2026-12-08T00:32:50+00:00"
       },
       {
         "from": "SEA",
@@ -194,7 +194,7 @@
         "duration": 905,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTMxagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-08T00:31:28+00:00"
+        "checked_at": "2026-12-08T00:32:50+00:00"
       },
       {
         "from": "BLI",
@@ -212,7 +212,7 @@
         "duration": 1141,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTMxagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-08T00:31:28+00:00"
+        "checked_at": "2026-12-08T00:32:50+00:00"
       },
       {
         "from": "SEA",
@@ -229,7 +229,7 @@
         "duration": 900,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTMxagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-08T00:31:28+00:00"
+        "checked_at": "2026-12-08T00:32:50+00:00"
       },
       {
         "from": "SEA",
@@ -246,7 +246,7 @@
         "duration": 959,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTMxagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-08T00:31:28+00:00"
+        "checked_at": "2026-12-08T00:32:50+00:00"
       },
       {
         "from": "YVR",
@@ -263,12 +263,12 @@
         "duration": 770,
         "via_usa": false,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTMxagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-08T00:31:28+00:00"
+        "checked_at": "2026-12-08T00:32:50+00:00"
       }
     ]
   },
   "OUT|2027-01-20": {
-    "checked_at": "2026-12-08T00:31:28+00:00",
+    "checked_at": "2026-12-08T00:32:50+00:00",
     "lowest": 565.0,
     "price_level": null,
     "typical_range": null,
@@ -289,7 +289,7 @@
         "duration": 1675,
         "via_usa": false,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-08T00:31:28+00:00"
+        "checked_at": "2026-12-08T00:32:50+00:00"
       },
       {
         "from": "OPO",
@@ -307,7 +307,7 @@
         "duration": 1613,
         "via_usa": false,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-08T00:31:28+00:00"
+        "checked_at": "2026-12-08T00:32:50+00:00"
       },
       {
         "from": "LIS",
@@ -324,7 +324,7 @@
         "duration": 1525,
         "via_usa": false,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-08T00:31:28+00:00"
+        "checked_at": "2026-12-08T00:32:50+00:00"
       },
       {
         "from": "LIS",
@@ -341,7 +341,7 @@
         "duration": 1433,
         "via_usa": false,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-08T00:31:28+00:00"
+        "checked_at": "2026-12-08T00:32:50+00:00"
       },
       {
         "from": "OPO",
@@ -359,7 +359,7 @@
         "duration": 1911,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-08T00:31:28+00:00"
+        "checked_at": "2026-12-08T00:32:50+00:00"
       },
       {
         "from": "OPO",
@@ -377,7 +377,7 @@
         "duration": 1145,
         "via_usa": false,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-08T00:31:28+00:00"
+        "checked_at": "2026-12-08T00:32:50+00:00"
       },
       {
         "from": "LIS",
@@ -394,7 +394,7 @@
         "duration": 1155,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-08T00:31:28+00:00"
+        "checked_at": "2026-12-08T00:32:50+00:00"
       },
       {
         "from": "OPO",
@@ -412,7 +412,7 @@
         "duration": 1369,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-08T00:31:28+00:00"
+        "checked_at": "2026-12-08T00:32:50+00:00"
       },
       {
         "from": "LIS",
@@ -429,7 +429,7 @@
         "duration": 965,
         "via_usa": false,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-08T00:31:28+00:00"
+        "checked_at": "2026-12-08T00:32:50+00:00"
       },
       {
         "from": "LIS",
@@ -446,7 +446,7 @@
         "duration": 1010,
         "via_usa": false,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-08T00:31:28+00:00"
+        "checked_at": "2026-12-08T00:32:50+00:00"
       },
       {
         "from": "LIS",
@@ -463,7 +463,7 @@
         "duration": 845,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-08T00:31:28+00:00"
+        "checked_at": "2026-12-08T00:32:50+00:00"
       },
       {
         "from": "OPO",
@@ -480,7 +480,7 @@
         "duration": 890,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-08T00:31:28+00:00"
+        "checked_at": "2026-12-08T00:32:50+00:00"
       },
       {
         "from": "LIS",
@@ -498,7 +498,7 @@
         "duration": 1105,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-08T00:31:28+00:00"
+        "checked_at": "2026-12-08T00:32:50+00:00"
       },
       {
         "from": "LIS",
@@ -515,7 +515,7 @@
         "duration": 885,
         "via_usa": false,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-08T00:31:28+00:00"
+        "checked_at": "2026-12-08T00:32:50+00:00"
       },
       {
         "from": "LIS",
@@ -532,12 +532,12 @@
         "duration": 870,
         "via_usa": false,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-08T00:31:28+00:00"
+        "checked_at": "2026-12-08T00:32:50+00:00"
       }
     ]
   },
   "RT|2027-01-20|2027-01-31": {
-    "checked_at": "2026-12-08T00:31:28+00:00",
+    "checked_at": "2026-12-08T00:32:50+00:00",
     "lowest": null,
     "price_level": null,
     "typical_range": null,

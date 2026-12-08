@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-08T00:31:28+00:00",
+  "checked_at": "2026-12-08T00:32:50+00:00",
   "source": "Google Flights (SerpApi) v2",
   "mock": false,
   "config": {
@@ -67,19 +67,19 @@
   },
   "combos": {
     "BACK|2027-01-31": {
-      "checked_at": "2026-12-08T00:31:28+00:00",
+      "checked_at": "2026-12-08T00:32:50+00:00",
       "lowest": 409.0,
       "price_level": null,
       "typical_range": null
     },
     "OUT|2027-01-20": {
-      "checked_at": "2026-12-08T00:31:28+00:00",
+      "checked_at": "2026-12-08T00:32:50+00:00",
       "lowest": 565.0,
       "price_level": null,
       "typical_range": null
     },
     "RT|2027-01-20|2027-01-31": {
-      "checked_at": "2026-12-08T00:31:28+00:00",
+      "checked_at": "2026-12-08T00:32:50+00:00",
       "lowest": null,
       "price_level": null,
       "typical_range": null
@@ -115,7 +115,7 @@
       "via_usa": false,
       "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
       "link_back": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTMxagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
-      "checked_at": "2026-12-08T00:31:28+00:00"
+      "checked_at": "2026-12-08T00:32:50+00:00"
     }
   ]
 }
