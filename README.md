@@ -2,8 +2,8 @@
 
 Busca voos de **ida e volta** saindo de **Porto (OPO)** ou **Lisboa (LIS)** para **Vancouver (YVR)** no **Google Flights** (via SerpApi):
 
-- Ida entre **18/12/2026 e 25/12/2026**
-- Volta entre **01/01/2027 e 03/01/2027**
+- Ida em **20/01/2027**
+- Volta em **31/01/2027**
 - Limite: **€950 por pessoa**, ida e volta
 
 Os voos dentro do limite são enviados de hora em hora ao grupo do Telegram **Viagem Canada**. O painel (GitHub Pages) mostra o menor preço por combinação de datas, a evolução dos preços e a lista de voos.
@@ -14,13 +14,13 @@ Painel: https://apower9.github.io/painel-viagem-canada/
 
 Três estratégias, todas em rodízio (as buscas verificadas há mais tempo vão primeiro):
 
-1. **Ida e volta** (24 buscas: 8 datas de ida × 3 de volta). Porto e Lisboa entram na mesma consulta.
-2. **Duas passagens só de ida** (8 buscas de ida + 3 de volta). A ida mais barata de cada dia é combinada com a volta mais barata de cada dia; muitas vezes sai mais barato que o ida e volta.
+1. **Ida e volta** (uma busca por combinação de datas). Porto e Lisboa entram na mesma consulta.
+2. **Duas passagens só de ida** (uma busca por data de ida e uma por data de volta). A ida mais barata é combinada com a volta mais barata; muitas vezes sai mais barato que o ida e volta.
 3. **Aeroportos alternativos**: além de Vancouver (YVR), busca Seattle (SEA, ~3h de ônibus/trem) e Bellingham (BLI, ~1h). Essas opções aparecem marcadas com 📍, e é preciso somar o transporte terrestre.
 
 Opções com escala ou chegada nos EUA aparecem com 🇺🇸: exigem ESTA ou visto americano.
 
-São 35 buscas no rodízio e cada execução faz 4, então tudo é atualizado a cada ~9 horas. Consumo: ≈ **96 buscas por dia**, cerca de 2.000 até 25/12, quando as buscas param sozinhas.
+Com as datas atuais são 3 buscas no rodízio, e cada execução (até 4 buscas) atualiza todas. Consumo: ≈ **72 buscas por dia** se rodar de hora em hora. As buscas param sozinhas depois da data de ida.
 
 **Exploração de hubs**: em *Actions → Monitor de voos → Run workflow*, marque **explorar** para comparar ida e volta a partir de Madri, Barcelona, Londres, Paris, Amsterdã, Frankfurt, Munique, Zurique, Dublin e Reykjavik numa data representativa (~11 buscas, não envia Telegram).
 

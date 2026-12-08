@@ -168,6 +168,7 @@ function filtered() {
   return state.origin === "ALL" ? f : f.filter((x) => x.origin === state.origin);
 }
 
+const span = (a, b) => a === b ? `${fmtDay(a)}/${a.slice(2, 4)}` : `${fmtDay(a)}–${fmtDay(b)}/${b.slice(2, 4)}`;
 function renderTiles() {
   const d = state.data, cfg = d.config, lim = cfg.max_price_eur;
   const best = d.flights[0];
@@ -183,7 +184,7 @@ function renderTiles() {
   ];
   $("tiles").innerHTML = tiles.map((t) => `<div class="card tile"><div class="label">${t.label}</div>
     <div class="value ${t.cls}">${t.cls === "good" ? "✓ " : ""}${t.value}</div><div class="sub">${t.sub}</div></div>`).join("");
-  $("subtitle").textContent = `${cfg.origins.map((o) => cfg.origin_names[o] || o).join(" / ")} → ${cfg.destination_name} · ida ${fmtDay(cfg.departure_from)}–${fmtDay(cfg.departure_to)} · volta ${fmtDay(cfg.return_from)}–${fmtDay(cfg.return_to)}/${cfg.return_to.slice(2,4)} · limite ${eur(lim)} ida e volta por pessoa`;
+  $("subtitle").textContent = `${cfg.origins.map((o) => cfg.origin_names[o] || o).join(" / ")} → ${cfg.destination_name} · ida ${span(cfg.departure_from, cfg.departure_to)} · volta ${span(cfg.return_from, cfg.return_to)} · limite ${eur(lim)} ida e volta por pessoa`;
 }
 
 function renderSeg() {
