@@ -321,11 +321,16 @@ def describe(cfg: dict, f: dict) -> str:
 def build_message(cfg: dict, offers: list[dict], deals: list[dict], new_keys: set[str],
                   prev_best: float | None, checked_at: datetime, coverage: tuple[int, int]) -> str:
     limit = cfg["max_price_eur"]
+    hl = cfg.get("highlight_below_eur")
     when = checked_at.astimezone(LISBON_TZ).strftime("%d/%m %H:%M")
     lines = [f"✈️ <b>Viagem Canadá</b> · {when} (Lisboa)"]
     if deals:
         lines.append(f"<b>{len(deals)}</b> opção(ões) ida e volta até <b>€{limit}</b> por pessoa. "
                      f"Mais barata: <b>€{deals[0]['price']:.0f}</b>")
+        if hl:
+            stars = sum(1 for f in deals if f["price"] < hl)
+            if stars:
+                lines.append(f"⭐ <b>{stars} abaixo de €{hl}!</b>")
         if prev_best is not None and deals[0]["price"] < prev_best:
             lines.append(f"📉 Baixou €{prev_best - deals[0]['price']:.0f} desde a última busca")
         shown = deals
@@ -335,7 +340,8 @@ def build_message(cfg: dict, offers: list[dict], deals: list[dict], new_keys: se
     lines.append("")
     listed, size = 0, sum(len(l) for l in lines)
     for f in shown[: cfg["max_flights_in_message"]]:
-        block = ("🆕 " if offer_key(f) in new_keys else "") + describe(cfg, f)
+        block = (("⭐ " if hl and f["price"] < hl else "") + ("🆕 " if offer_key(f) in new_keys else "")
+                 + describe(cfg, f))
         if size + len(block) > 3400:  # limite do Telegram: 4096 caracteres
             break
         lines += [block, ""]

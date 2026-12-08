@@ -71,6 +71,10 @@
   td { padding: 9px 8px; border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; }
   td.price { font-weight: 650; }
   .tbl-wrap { overflow-x: auto; }
+  tr.hl td { background: color-mix(in srgb, var(--good) 12%, var(--surface)); }
+  tr.hl td.price { color: var(--good-text); }
+  .cell.hl { outline: 3px solid var(--good); outline-offset: -3px; }
+  .star { color: var(--good-text); font-weight: 700; }
   .tag { display: inline-block; font-size: 11px; color: var(--ink-2); border: 1px solid var(--ring); border-radius: 999px; padding: 0 7px; margin-left: 4px; white-space: nowrap; }
   a { color: var(--s1); }
   .notice { background: var(--surface); border: 1px solid var(--ring); border-left: 4px solid var(--s2); border-radius: 8px; padding: 10px 14px; margin-top: 16px; font-size: 14px; }
@@ -148,6 +152,7 @@ function comboStatus(d, r) {
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 const state = { origin: "ALL", data: null, history: [] };
+let hlv = null; // destaque: preços abaixo deste valor
 const tip = $("tip");
 function showTip(html, x, y) {
   tip.innerHTML = html; tip.style.display = "block";
@@ -177,6 +182,8 @@ function renderTiles() {
     { label: "Menor preço agora", value: eur(d.best_price), cls: d.best_price != null && d.best_price <= lim ? "good" : "",
       sub: best ? `${cfg.origin_names[best.origin] || best.origin} · ${fmtDay(best.departure_at)} → ${fmtDay(best.return_at)}` : "sem dados" },
     { label: `Voos até ${eur(lim)}`, value: d.deal_count, cls: d.deal_count ? "good" : "", sub: `de ${d.flight_count} na janela de datas` },
+    ...(hlv ? [{ label: `⭐ Abaixo de ${eur(hlv)}`, value: d.flights.filter((f) => f.price < hlv).length,
+      cls: d.flights.some((f) => f.price < hlv) ? "good" : "", sub: "destaque" }] : []),
     ...cfg.origins.map((o) => ({ label: `Melhor saindo de ${cfg.origin_names[o] || o}`, value: eur(d.best_by_origin[o]),
       cls: d.best_by_origin[o] != null && d.best_by_origin[o] <= lim ? "good" : "", sub: o })),
     { label: "Última busca", value: new Date(d.checked_at).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }),
@@ -222,7 +229,8 @@ function renderHeat() {
       if (f.price > lim) { html += `<div class="cell over" data-k="${d}|${r}">${eur(f.price)}<small>${f.origin}${f.kind === "2x_ida" ? " · 2×ida" : ""}</small></div>`; continue; }
       let { bg, ink } = shade(f.price);
       if (dark) ink = ["--seq-0", "--seq-1", "--seq-2"].some((s) => bg.includes(s)) ? "#ffffff" : "#0b0b0b";
-      html += `<div class="cell" data-k="${d}|${r}" style="background:${bg};color:${ink}">✓ ${eur(f.price)}<small>${f.origin}${f.kind === "2x_ida" ? " · 2×ida" : ""}</small></div>`;
+      const star = hlv && f.price < hlv;
+      html += `<div class="cell${star ? " hl" : ""}" data-k="${d}|${r}" style="background:${bg};color:${ink}">${star ? "⭐" : "✓"} ${eur(f.price)}<small>${f.origin}${f.kind === "2x_ida" ? " · 2×ida" : ""}</small></div>`;
     }
   }
   g.innerHTML = html;
@@ -240,6 +248,7 @@ function renderHeat() {
   });
   $("heatLegend").innerHTML = `<span>Até ${eur(lim)}: mais barato<span class="ramp">${seq.map((s) => `<i style="background:var(${s})"></i>`).join("")}</span>mais caro</span>
     <span><span class="sw" style="background:var(--muted-cell);border:1px solid var(--ring)"></span>Acima do limite, sem voos ou aguardando verificação</span>
+    ${hlv ? `<span>⭐ com contorno verde: abaixo de ${eur(hlv)}</span>` : ""}
     <span>A sigla em cada célula é o aeroporto de saída</span>`;
 }
 
@@ -308,8 +317,8 @@ function renderTable() {
   const cfg = state.data.config, lim = cfg.max_price_eur, only = $("onlyDeals").checked;
   const rows = filtered().filter((f) => !only || f.price <= lim).slice(0, 100);
   $("tblSub").textContent = `${rows.length} voo(s)${only ? ` até ${eur(lim)}` : ""} · ordenados pelo preço`;
-  $("tbody").innerHTML = rows.length ? rows.map((f) => `<tr>
-    <td class="price ${f.price <= lim ? "good" : ""}">${f.price <= lim ? "✓ " : ""}${eur(f.price)}</td>
+  $("tbody").innerHTML = rows.length ? rows.map((f) => `<tr class="${hlv && f.price < hlv ? "hl" : ""}">
+    <td class="price ${f.price <= lim ? "good" : ""}">${hlv && f.price < hlv ? "⭐ " : f.price <= lim ? "✓ " : ""}${eur(f.price)}</td>
     <td>${route(f)}</td>
     <td>${wd(f.departure_at)} ${fmtDay(f.departure_at)}</td>
     <td>${wd(f.return_at)} ${fmtDay(f.return_at)}</td>
@@ -338,6 +347,7 @@ async function load() {
   if (state.data.mock) notes.push("Dados de exemplo (modo de teste), não são preços reais.");
   if (state.data.errors?.length) notes.push(`${state.data.errors.length} consulta(s) falharam na última busca.`);
   $("notice").innerHTML = notes.map((n) => `<div class="notice">${n}</div>`).join("");
+  hlv = state.data.config.highlight_below_eur || null;
   renderTiles(); renderAll();
 }
 $("onlyDeals").onchange = renderTable;

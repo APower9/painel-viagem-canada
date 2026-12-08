@@ -5,6 +5,7 @@ Busca voos de **ida e volta** saindo de **Porto (OPO)** ou **Lisboa (LIS)** para
 - Ida em **20/01/2027**
 - Volta em **31/01/2027**
 - Limite: **€950 por pessoa**, ida e volta
+- Destaque ⭐: opções **abaixo de €750** (painel e Telegram; ajuste em `highlight_below_eur`)
 
 Os voos dentro do limite são enviados de hora em hora ao grupo do Telegram **Viagem Canada**. O painel (GitHub Pages) mostra o menor preço por combinação de datas, a evolução dos preços e a lista de voos.
 
