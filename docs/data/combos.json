@@ -1,7 +1,7 @@
 {
   "BACK|2027-01-31": {
-    "checked_at": "2026-12-09T02:29:50+00:00",
-    "lowest": 413.0,
+    "checked_at": "2026-12-09T16:25:03+00:00",
+    "lowest": 411.0,
     "price_level": null,
     "typical_range": null,
     "note": null,
@@ -9,7 +9,7 @@
       {
         "from": "YVR",
         "to": "OPO",
-        "price": 413.0,
+        "price": 411.0,
         "airline": "British Airways + Iberia",
         "flight_number": "BA 84 / IB 726 / IB 543",
         "departure_at": "2027-01-31T21:55",
@@ -22,12 +22,12 @@
         "duration": 1605,
         "via_usa": false,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTMxagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
       },
       {
         "from": "YVR",
         "to": "OPO",
-        "price": 413.0,
+        "price": 411.0,
         "airline": "British Airways + Iberia",
         "flight_number": "BA 84 / IB 724 / IB 543",
         "departure_at": "2027-01-31T21:55",
@@ -40,12 +40,12 @@
         "duration": 1605,
         "via_usa": false,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTMxagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
       },
       {
         "from": "YVR",
         "to": "OPO",
-        "price": 416.0,
+        "price": 418.0,
         "airline": "American + Iberia",
         "flight_number": "AA 1099 / IB 364 / IB 543",
         "departure_at": "2027-01-31T07:00",
@@ -58,12 +58,12 @@
         "duration": 1060,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTMxagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
       },
       {
         "from": "YVR",
         "to": "OPO",
-        "price": 416.0,
+        "price": 418.0,
         "airline": "American + Iberia",
         "flight_number": "AA 1099 / AA 36 / IB 545",
         "departure_at": "2027-01-31T07:00",
@@ -76,12 +76,12 @@
         "duration": 1305,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTMxagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
       },
       {
         "from": "YVR",
         "to": "LIS",
-        "price": 435.0,
+        "price": 433.0,
         "airline": "British Airways",
         "flight_number": "BA 84 / BA 512",
         "departure_at": "2027-01-31T21:55",
@@ -93,43 +93,7 @@
         "duration": 1010,
         "via_usa": false,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTMxagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
-      },
-      {
-        "from": "YVR",
-        "to": "LIS",
-        "price": 445.0,
-        "airline": "American",
-        "flight_number": "AA 1099 / AA 1548 / AA 258",
-        "departure_at": "2027-01-31T07:00",
-        "arrival_at": "2027-02-01T09:05",
-        "stops": 2,
-        "layovers": [
-          "DFW",
-          "PHL"
-        ],
-        "duration": 1145,
-        "via_usa": true,
-        "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTMxagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
-      },
-      {
-        "from": "YVR",
-        "to": "LIS",
-        "price": 445.0,
-        "airline": "American",
-        "flight_number": "AA 1099 / AA 2180 / AA 258",
-        "departure_at": "2027-01-31T07:00",
-        "arrival_at": "2027-02-01T09:05",
-        "stops": 2,
-        "layovers": [
-          "DFW",
-          "PHL"
-        ],
-        "duration": 1145,
-        "via_usa": true,
-        "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTMxagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
       },
       {
         "from": "SEA",
@@ -146,12 +110,46 @@
         "duration": 2165,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTMxagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
       },
       {
         "from": "SEA",
         "to": "LIS",
-        "price": 542.0,
+        "price": 544.0,
+        "airline": "Delta + Air France",
+        "flight_number": "DL 80 / AF 1194",
+        "departure_at": "2027-01-31T15:25",
+        "arrival_at": "2027-02-01T17:30",
+        "stops": 1,
+        "layovers": [
+          "CDG"
+        ],
+        "duration": 1085,
+        "via_usa": true,
+        "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTMxagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
+        "checked_at": "2026-12-09T16:25:03+00:00"
+      },
+      {
+        "from": "SEA",
+        "to": "LIS",
+        "price": 546.0,
+        "airline": "United",
+        "flight_number": "UA 1900 / UA 64",
+        "departure_at": "2027-01-31T07:00",
+        "arrival_at": "2027-02-01T08:10",
+        "stops": 1,
+        "layovers": [
+          "EWR"
+        ],
+        "duration": 1030,
+        "via_usa": true,
+        "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTMxagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
+        "checked_at": "2026-12-09T16:25:03+00:00"
+      },
+      {
+        "from": "SEA",
+        "to": "LIS",
+        "price": 546.0,
         "airline": "Delta",
         "flight_number": "DL 429 / DL 272",
         "departure_at": "2027-01-31T07:31",
@@ -163,12 +161,12 @@
         "duration": 989,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTMxagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
       },
       {
         "from": "SEA",
         "to": "LIS",
-        "price": 544.0,
+        "price": 548.0,
         "airline": "Delta + KLM",
         "flight_number": "DL 142 / KL 1583",
         "departure_at": "2027-01-31T14:25",
@@ -180,12 +178,29 @@
         "duration": 975,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTMxagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
+      },
+      {
+        "from": "SEA",
+        "to": "LIS",
+        "price": 558.0,
+        "airline": "Alaska + British Airways",
+        "flight_number": "AS 100 / BA 510",
+        "departure_at": "2027-01-31T18:40",
+        "arrival_at": "2027-02-01T17:45",
+        "stops": 1,
+        "layovers": [
+          "LHR"
+        ],
+        "duration": 905,
+        "via_usa": true,
+        "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTMxagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
+        "checked_at": "2026-12-09T16:25:03+00:00"
       },
       {
         "from": "BLI",
         "to": "LIS",
-        "price": 563.0,
+        "price": 567.0,
         "airline": "Alaska + British Airways",
         "flight_number": "AS 3294 / AS 100 / BA 510",
         "departure_at": "2027-01-31T14:44",
@@ -198,12 +213,12 @@
         "duration": 1141,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTMxagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
       },
       {
         "from": "SEA",
         "to": "LIS",
-        "price": 575.0,
+        "price": 574.0,
         "airline": "British Airways",
         "flight_number": "BA 48 / BA 510",
         "departure_at": "2027-01-31T18:45",
@@ -215,7 +230,7 @@
         "duration": 900,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTMxagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
       },
       {
         "from": "SEA",
@@ -232,12 +247,12 @@
         "duration": 959,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTMxagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
       },
       {
         "from": "YVR",
         "to": "LIS",
-        "price": 621.0,
+        "price": 619.0,
         "airline": "Air Canada + Tap Air Portugal",
         "flight_number": "AC 308 / TP 254",
         "departure_at": "2027-01-31T13:50",
@@ -249,29 +264,12 @@
         "duration": 770,
         "via_usa": false,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTMxagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
-      },
-      {
-        "from": "YVR",
-        "to": "LIS",
-        "price": 768.0,
-        "airline": "Air Canada",
-        "flight_number": "AC 114 / AC 810",
-        "departure_at": "2027-01-31T13:30",
-        "arrival_at": "2027-02-01T09:20",
-        "stops": 1,
-        "layovers": [
-          "YYZ"
-        ],
-        "duration": 770,
-        "via_usa": false,
-        "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTMxagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
       }
     ]
   },
   "OUT|2027-01-20": {
-    "checked_at": "2026-12-09T02:29:50+00:00",
+    "checked_at": "2026-12-09T16:25:03+00:00",
     "lowest": 565.0,
     "price_level": null,
     "typical_range": null,
@@ -293,7 +291,25 @@
         "duration": 1675,
         "via_usa": false,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
+      },
+      {
+        "from": "OPO",
+        "to": "YVR",
+        "price": 569.0,
+        "airline": "Tap Air Portugal + Air Canada",
+        "flight_number": "TP 1929 / TP 261 / AC 103",
+        "departure_at": "2027-01-20T14:30",
+        "arrival_at": "2027-01-21T10:23",
+        "stops": 2,
+        "layovers": [
+          "LIS",
+          "YYZ"
+        ],
+        "duration": 1613,
+        "via_usa": false,
+        "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
+        "checked_at": "2026-12-09T16:25:03+00:00"
       },
       {
         "from": "LIS",
@@ -310,7 +326,7 @@
         "duration": 1525,
         "via_usa": false,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
       },
       {
         "from": "LIS",
@@ -327,7 +343,7 @@
         "duration": 1433,
         "via_usa": false,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
       },
       {
         "from": "OPO",
@@ -345,24 +361,7 @@
         "duration": 1911,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
-      },
-      {
-        "from": "OPO",
-        "to": "SEA",
-        "price": 674.0,
-        "airline": "Turkish Airlines",
-        "flight_number": "TK 1452 / TK 203",
-        "departure_at": "2027-01-20T16:25",
-        "arrival_at": "2027-01-21T17:10",
-        "stops": 1,
-        "layovers": [
-          "IST"
-        ],
-        "duration": 1965,
-        "via_usa": true,
-        "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
       },
       {
         "from": "OPO",
@@ -380,7 +379,7 @@
         "duration": 1145,
         "via_usa": false,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
       },
       {
         "from": "LIS",
@@ -397,7 +396,24 @@
         "duration": 1155,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
+      },
+      {
+        "from": "LIS",
+        "to": "YVR",
+        "price": 702.0,
+        "airline": "British Airways",
+        "flight_number": "BA 511 / BA 85",
+        "departure_at": "2027-01-20T18:35",
+        "arrival_at": "2027-01-21T19:50",
+        "stops": 1,
+        "layovers": [
+          "LHR"
+        ],
+        "duration": 1935,
+        "via_usa": false,
+        "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
+        "checked_at": "2026-12-09T16:25:03+00:00"
       },
       {
         "from": "OPO",
@@ -415,7 +431,7 @@
         "duration": 1369,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
       },
       {
         "from": "LIS",
@@ -432,7 +448,7 @@
         "duration": 965,
         "via_usa": false,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
       },
       {
         "from": "LIS",
@@ -449,7 +465,7 @@
         "duration": 1010,
         "via_usa": false,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
       },
       {
         "from": "LIS",
@@ -466,24 +482,7 @@
         "duration": 845,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
-      },
-      {
-        "from": "LIS",
-        "to": "SEA",
-        "price": 763.0,
-        "airline": "British Airways",
-        "flight_number": "BA 511 / BA 53",
-        "departure_at": "2027-01-20T18:35",
-        "arrival_at": "2027-01-21T11:25",
-        "stops": 1,
-        "layovers": [
-          "LHR"
-        ],
-        "duration": 1490,
-        "via_usa": true,
-        "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
       },
       {
         "from": "OPO",
@@ -500,46 +499,47 @@
         "duration": 890,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
-      },
-      {
-        "from": "OPO",
-        "to": "SEA",
-        "price": 786.0,
-        "airline": "Air France + Delta",
-        "flight_number": "AF 1517 / DL 81",
-        "departure_at": "2027-01-20T05:55",
-        "arrival_at": "2027-01-20T15:15",
-        "stops": 1,
-        "layovers": [
-          "CDG"
-        ],
-        "duration": 1040,
-        "via_usa": true,
-        "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
       },
       {
         "from": "LIS",
-        "to": "SEA",
-        "price": 807.0,
-        "airline": "Delta",
-        "flight_number": "DL 273 / DL 740",
-        "departure_at": "2027-01-20T10:00",
-        "arrival_at": "2027-01-20T19:28",
-        "stops": 1,
+        "to": "BLI",
+        "price": 913.0,
+        "airline": "British Airways + Alaska",
+        "flight_number": "BA 503 / BA 49 / AS 3122",
+        "departure_at": "2027-01-20T10:45",
+        "arrival_at": "2027-01-20T21:10",
+        "stops": 2,
         "layovers": [
-          "JFK"
+          "LHR",
+          "SEA"
         ],
-        "duration": 1048,
+        "duration": 1105,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
+      },
+      {
+        "from": "LIS",
+        "to": "YVR",
+        "price": 942.0,
+        "airline": "Lufthansa",
+        "flight_number": "LH 1173 / LH 492",
+        "departure_at": "2027-01-20T05:00",
+        "arrival_at": "2027-01-20T12:45",
+        "stops": 1,
+        "layovers": [
+          "FRA"
+        ],
+        "duration": 885,
+        "via_usa": false,
+        "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
+        "checked_at": "2026-12-09T16:25:03+00:00"
       }
     ]
   },
   "RT|2027-01-20|2027-01-31": {
-    "checked_at": "2026-12-09T02:29:50+00:00",
+    "checked_at": "2026-12-09T16:25:03+00:00",
     "lowest": 857.0,
     "price_level": null,
     "typical_range": null,
@@ -561,7 +561,7 @@
         "duration": 1675,
         "via_usa": false,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMzFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
       },
       {
         "from": "LIS",
@@ -578,7 +578,7 @@
         "duration": 1525,
         "via_usa": false,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMzFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
       },
       {
         "from": "OPO",
@@ -595,7 +595,7 @@
         "duration": 890,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMzFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
       },
       {
         "from": "OPO",
@@ -612,7 +612,7 @@
         "duration": 1040,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMzFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
       },
       {
         "from": "LIS",
@@ -629,7 +629,24 @@
         "duration": 890,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMzFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
+      },
+      {
+        "from": "OPO",
+        "to": "YVR",
+        "price": 900.0,
+        "airline": "KLM",
+        "flight_number": "KL 1570 / KL 681",
+        "departure_at": "2027-01-20T05:00",
+        "arrival_at": "2027-01-20T14:50",
+        "stops": 1,
+        "layovers": [
+          "AMS"
+        ],
+        "duration": 1010,
+        "via_usa": false,
+        "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMzFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+        "checked_at": "2026-12-09T16:25:03+00:00"
       },
       {
         "from": "LIS",
@@ -646,7 +663,7 @@
         "duration": 1048,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMzFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
       },
       {
         "from": "LIS",
@@ -663,7 +680,7 @@
         "duration": 1155,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMzFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
       },
       {
         "from": "LIS",
@@ -680,7 +697,7 @@
         "duration": 965,
         "via_usa": false,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMzFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
       },
       {
         "from": "LIS",
@@ -697,7 +714,7 @@
         "duration": 885,
         "via_usa": false,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMzFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
       },
       {
         "from": "LIS",
@@ -714,7 +731,7 @@
         "duration": 845,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMzFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
       },
       {
         "from": "LIS",
@@ -731,24 +748,7 @@
         "duration": 900,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMzFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
-      },
-      {
-        "from": "LIS",
-        "to": "YVR",
-        "price": 967.0,
-        "airline": "Air Canada",
-        "flight_number": "AC 811 / AC 117",
-        "departure_at": "2027-01-20T11:20",
-        "arrival_at": "2027-01-20T20:13",
-        "stops": 1,
-        "layovers": [
-          "YYZ"
-        ],
-        "duration": 953,
-        "via_usa": false,
-        "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMzFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
       },
       {
         "from": "LIS",
@@ -765,7 +765,7 @@
         "duration": 870,
         "via_usa": false,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMzFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
       },
       {
         "from": "LIS",
@@ -783,7 +783,7 @@
         "duration": 1105,
         "via_usa": true,
         "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMzFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
-        "checked_at": "2026-12-09T02:29:50+00:00"
+        "checked_at": "2026-12-09T16:25:03+00:00"
       }
     ]
   }
