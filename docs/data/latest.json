@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-09T16:25:03+00:00",
+  "checked_at": "2026-12-10T06:46:53+00:00",
   "source": "Google Flights (SerpApi) v2",
   "mock": false,
   "config": {
@@ -58,8 +58,8 @@
     "OPO": 857.0,
     "LIS": 869.0
   },
-  "deal_count": 11,
-  "flight_count": 15,
+  "deal_count": 12,
+  "flight_count": 16,
   "coverage": {
     "checked": 3,
     "total": 3,
@@ -68,19 +68,19 @@
   },
   "combos": {
     "BACK|2027-01-31": {
-      "checked_at": "2026-12-09T16:25:03+00:00",
+      "checked_at": "2026-12-10T06:46:53+00:00",
       "lowest": 411.0,
       "price_level": null,
       "typical_range": null
     },
     "OUT|2027-01-20": {
-      "checked_at": "2026-12-09T16:25:03+00:00",
+      "checked_at": "2026-12-10T06:46:53+00:00",
       "lowest": 565.0,
       "price_level": null,
       "typical_range": null
     },
     "RT|2027-01-20|2027-01-31": {
-      "checked_at": "2026-12-09T16:25:03+00:00",
+      "checked_at": "2026-12-10T06:46:53+00:00",
       "lowest": 857.0,
       "price_level": null,
       "typical_range": null
@@ -110,7 +110,31 @@
       "via_usa": false,
       "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMzFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
       "link_back": null,
-      "checked_at": "2026-12-09T16:25:03+00:00"
+      "checked_at": "2026-12-10T06:46:53+00:00"
+    },
+    {
+      "kind": "rt",
+      "origin": "OPO",
+      "origin_airport": "OPO",
+      "destination_airport": "SEA",
+      "alt_airport": true,
+      "price": 868.0,
+      "airline": "Turkish Airlines + United",
+      "flight_number": "TK 1452 / TK 185 / UA 2844",
+      "departure_at": "2027-01-20T16:25",
+      "departure_date": "2027-01-20",
+      "return_date": "2027-01-31",
+      "return_at": "2027-01-31",
+      "transfers": 2,
+      "return_transfers": null,
+      "layovers": [
+        "IST",
+        "ORD"
+      ],
+      "via_usa": true,
+      "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMzFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
+      "link_back": null,
+      "checked_at": "2026-12-10T06:46:53+00:00"
     },
     {
       "kind": "rt",
@@ -133,7 +157,7 @@
       "via_usa": false,
       "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMzFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
       "link_back": null,
-      "checked_at": "2026-12-09T16:25:03+00:00"
+      "checked_at": "2026-12-10T06:46:53+00:00"
     },
     {
       "kind": "rt",
@@ -156,7 +180,7 @@
       "via_usa": true,
       "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMzFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
       "link_back": null,
-      "checked_at": "2026-12-09T16:25:03+00:00"
+      "checked_at": "2026-12-10T06:46:53+00:00"
     },
     {
       "kind": "rt",
@@ -179,7 +203,7 @@
       "via_usa": true,
       "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMzFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
       "link_back": null,
-      "checked_at": "2026-12-09T16:25:03+00:00"
+      "checked_at": "2026-12-10T06:46:53+00:00"
     },
     {
       "kind": "rt",
@@ -187,22 +211,22 @@
       "origin_airport": "LIS",
       "destination_airport": "SEA",
       "alt_airport": true,
-      "price": 886.0,
-      "airline": "KLM + Delta",
-      "flight_number": "KL 1578 / DL 143",
-      "departure_at": "2027-01-20T05:00",
+      "price": 891.0,
+      "airline": "Air France + Delta",
+      "flight_number": "AF 1125 / DL 81",
+      "departure_at": "2027-01-20T05:30",
       "departure_date": "2027-01-20",
       "return_date": "2027-01-31",
       "return_at": "2027-01-31",
       "transfers": 1,
       "return_transfers": null,
       "layovers": [
-        "AMS"
+        "CDG"
       ],
       "via_usa": true,
       "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMzFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
       "link_back": null,
-      "checked_at": "2026-12-09T16:25:03+00:00"
+      "checked_at": "2026-12-10T06:46:53+00:00"
     },
     {
       "kind": "rt",
@@ -210,7 +234,7 @@
       "origin_airport": "OPO",
       "destination_airport": "YVR",
       "alt_airport": false,
-      "price": 900.0,
+      "price": 898.0,
       "airline": "KLM",
       "flight_number": "KL 1570 / KL 681",
       "departure_at": "2027-01-20T05:00",
@@ -225,7 +249,7 @@
       "via_usa": false,
       "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMzFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
       "link_back": null,
-      "checked_at": "2026-12-09T16:25:03+00:00"
+      "checked_at": "2026-12-10T06:46:53+00:00"
     },
     {
       "kind": "rt",
@@ -248,7 +272,7 @@
       "via_usa": true,
       "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMzFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
       "link_back": null,
-      "checked_at": "2026-12-09T16:25:03+00:00"
+      "checked_at": "2026-12-10T06:46:53+00:00"
     },
     {
       "kind": "rt",
@@ -271,7 +295,7 @@
       "via_usa": true,
       "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMzFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
       "link_back": null,
-      "checked_at": "2026-12-09T16:25:03+00:00"
+      "checked_at": "2026-12-10T06:46:53+00:00"
     },
     {
       "kind": "rt",
@@ -294,7 +318,7 @@
       "via_usa": false,
       "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMzFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
       "link_back": null,
-      "checked_at": "2026-12-09T16:25:03+00:00"
+      "checked_at": "2026-12-10T06:46:53+00:00"
     },
     {
       "kind": "rt",
@@ -317,7 +341,7 @@
       "via_usa": false,
       "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMzFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
       "link_back": null,
-      "checked_at": "2026-12-09T16:25:03+00:00"
+      "checked_at": "2026-12-10T06:46:53+00:00"
     },
     {
       "kind": "rt",
@@ -340,7 +364,7 @@
       "via_usa": true,
       "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMzFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
       "link_back": null,
-      "checked_at": "2026-12-09T16:25:03+00:00"
+      "checked_at": "2026-12-10T06:46:53+00:00"
     },
     {
       "kind": "rt",
@@ -348,7 +372,7 @@
       "origin_airport": "LIS",
       "destination_airport": "SEA",
       "alt_airport": true,
-      "price": 953.0,
+      "price": 952.0,
       "airline": "Lufthansa",
       "flight_number": "LH 1781 / LH 488",
       "departure_at": "2027-01-20T06:00",
@@ -363,7 +387,7 @@
       "via_usa": true,
       "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMzFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
       "link_back": null,
-      "checked_at": "2026-12-09T16:25:03+00:00"
+      "checked_at": "2026-12-10T06:46:53+00:00"
     },
     {
       "kind": "2x_ida",
@@ -393,7 +417,7 @@
       "via_usa": false,
       "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJQAFIAXABmAEC&tfu=EgIIAQ",
       "link_back": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTMxagcIARIDWVZSagcIARIDU0VBagcIARIDQkxJcgcIARIDT1BPcgcIARIDTElTQAFIAXABmAEC&tfu=EgIIAQ",
-      "checked_at": "2026-12-09T16:25:03+00:00"
+      "checked_at": "2026-12-10T06:46:53+00:00"
     },
     {
       "kind": "rt",
@@ -401,7 +425,7 @@
       "origin_airport": "LIS",
       "destination_airport": "YVR",
       "alt_airport": false,
-      "price": 1128.0,
+      "price": 1122.0,
       "airline": "Tap Air Portugal + Air Canada",
       "flight_number": "TP 1352 / AC 861",
       "departure_at": "2027-01-20T09:50",
@@ -416,7 +440,7 @@
       "via_usa": false,
       "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMzFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
       "link_back": null,
-      "checked_at": "2026-12-09T16:25:03+00:00"
+      "checked_at": "2026-12-10T06:46:53+00:00"
     },
     {
       "kind": "rt",
@@ -424,7 +448,7 @@
       "origin_airport": "LIS",
       "destination_airport": "BLI",
       "alt_airport": true,
-      "price": 1251.0,
+      "price": 1201.0,
       "airline": "British Airways + Alaska",
       "flight_number": "BA 503 / BA 49 / AS 3122",
       "departure_at": "2027-01-20T10:45",
@@ -440,7 +464,7 @@
       "via_usa": true,
       "link": "https://www.google.com/travel/flights?hl=pt&gl=pt&curr=EUR&tfs=CBwQAho5EgoyMDI3LTAxLTIwagcIARIDT1BPagcIARIDTElTcgcIARIDWVZScgcIARIDU0VBcgcIARIDQkxJGjkSCjIwMjctMDEtMzFqBwgBEgNZVlJqBwgBEgNTRUFqBwgBEgNCTElyBwgBEgNPUE9yBwgBEgNMSVNAAUgBcAGYAQE&tfu=EgIIAQ",
       "link_back": null,
-      "checked_at": "2026-12-09T16:25:03+00:00"
+      "checked_at": "2026-12-10T06:46:53+00:00"
     }
   ]
 }
